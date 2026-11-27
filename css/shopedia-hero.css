@@ -1,0 +1,315 @@
+/* ==========================================================================
+   SHOPEDIA Hero Banner — Reference Fidelity Stylesheet
+   Palette: Peach/Light Beige (#F0D9C8 / #F7E9DE), Dark Slate-Teal (#4E6578),
+   Charcoal Backdrop (#273742), Ink (#161B1F), White (#FFFFFF)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f6ebe2;
+  color: #161b1f;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+.shopedia-stage-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0px, 2.5vw, 36px);
+}
+
+.shopedia-hero {
+  position: relative;
+  width: 100%;
+  max-width: 1220px;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  background-color: #f0d9c8;
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(28, 39, 48, 0.16);
+}
+
+/* ---------- Geometric Pattern Layer on Peach Side ---------- */
+
+.shopedia-patterns {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- Left Organic Curved Photo Container ---------- */
+
+.shopedia-media-col {
+  position: relative;
+  z-index: 2;
+  min-height: 560px;
+  display: flex;
+  align-items: stretch;
+}
+
+.shopedia-curve-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  display: block;
+}
+
+.shopedia-mobile-photo {
+  display: none;
+}
+
+/* ---------- Right Content Column ---------- */
+
+.shopedia-content-col {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 52px 56px 46px 24px;
+}
+
+.shopedia-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: #181d21;
+  text-decoration: none;
+}
+
+.shopedia-brand-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.shopedia-brand-name {
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #181d21;
+}
+
+.shopedia-headline {
+  margin: 0 0 18px;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #151a1e;
+}
+
+.shopedia-headline span {
+  display: block;
+}
+
+.shopedia-body {
+  margin: 0 0 26px;
+  max-width: 410px;
+  font-size: 0.93rem;
+  font-weight: 500;
+  line-height: 1.56;
+  color: #363432;
+}
+
+.shopedia-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 34px;
+  border: none;
+  border-radius: 10px;
+  background-color: #4e6578;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(42, 59, 73, 0.22);
+  transition:
+    background-color 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+}
+
+.shopedia-cta-btn:hover {
+  background-color: #3d5162;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(42, 59, 73, 0.28);
+}
+
+.shopedia-cta-btn:active {
+  transform: translateY(1px);
+}
+
+.shopedia-footer-meta {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.shopedia-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.shopedia-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #161b1f;
+  color: #f0d9c8;
+  text-decoration: none;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.shopedia-social-btn:hover {
+  background-color: #4e6578;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.shopedia-social-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.shopedia-url {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #1f2326;
+  text-decoration: none;
+}
+
+.shopedia-url:hover {
+  color: #4e6578;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024px, 768px, 480px, 320px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .shopedia-hero {
+    min-height: 500px;
+  }
+
+  .shopedia-media-col,
+  .shopedia-curve-svg {
+    min-height: 500px;
+  }
+
+  .shopedia-content-col {
+    padding: 40px 32px 36px 16px;
+  }
+}
+
+@media (max-width: 820px) {
+  .shopedia-stage-wrap {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .shopedia-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    box-shadow: none;
+  }
+
+  .shopedia-media-col {
+    min-height: 340px;
+  }
+
+  .shopedia-curve-svg {
+    display: none;
+  }
+
+  .shopedia-mobile-photo {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 420px;
+    background-color: #273742;
+    border-bottom: 18px solid #4e6578;
+    border-bottom-left-radius: 56% 16%;
+    border-bottom-right-radius: 56% 16%;
+    overflow: hidden;
+  }
+
+  .shopedia-mobile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 36%;
+  }
+
+  .shopedia-content-col {
+    padding: 36px 24px 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shopedia-mobile-photo {
+    height: 360px;
+  }
+
+  .shopedia-headline {
+    font-size: 1.85rem;
+  }
+
+  .shopedia-body {
+    font-size: 0.87rem;
+  }
+
+  .shopedia-cta-btn {
+    min-height: 44px;
+    padding: 0 26px;
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .shopedia-mobile-photo {
+    height: 310px;
+  }
+
+  .shopedia-content-col {
+    padding: 28px 16px 36px;
+  }
+
+  .shopedia-headline {
+    font-size: 1.62rem;
+  }
+}

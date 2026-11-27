@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVAMART — All-In-One Online Shopping Marketplace">
+  <title>NOVAMART — All-In-One Online Shopping Marketplace</title>
+  <link rel="icon" type="image/png" href="assets/images/novamart-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-container">
+      <!-- Mobile/Tablet Hamburger Toggle (<= 991px) -->
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open category navigation menu"
+        aria-expanded="false" aria-controls="mobileNavDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- 1. Approved NOVAMART Logo -->
+      <a href="index.html" class="header-logo" aria-label="NOVAMART — All-In-One Online Shopping Marketplace">
+        <img src="assets/images/novamart-logo.png" alt="NOVAMART — All-In-One Online Shopping Marketplace" width="1024"
+          height="390" class="header-logo-img">
+      </a>
+
+      <!-- 2. Large Product Search Bar -->
+      <div class="header-search-wrap" id="searchWrap">
+        <form class="header-search" id="headerSearchForm" role="search" novalidate>
+          <span class="search-leading-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+
+          <input type="search" id="headerSearchInput" class="search-input" name="q"
+            placeholder="Search for products, brands, and more..." aria-label="Search products" autocomplete="off">
+
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search query" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+
+          <button type="submit" class="search-submit-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="search-submit-text">Search</span>
+          </button>
+        </form>
+
+        <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Search suggestions" hidden>
+        </div>
+      </div>
+
+      <!-- 3, 4, 5. Header Actions: My Account, Wishlist, Shopping Cart -->
+      <nav class="header-actions" aria-label="User account and shopping actions">
+        <!-- My Account -->
+        <div class="action-item action-item--account" data-popover-root>
+          <button type="button" class="action-btn action-btn--account" id="accountMenuBtn" aria-expanded="false"
+            aria-haspopup="true" aria-controls="accountMenu" title="My Account">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="action-label">My Account</span>
+            <span class="action-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+
+          <div class="header-popover account-popover" id="accountMenu" role="menu" aria-labelledby="accountMenuBtn"
+            hidden>
+            <div class="popover-header">
+              <p class="popover-title">Welcome to NOVAMART</p>
+              <p class="popover-subtitle">Sign in for faster checkout &amp; order tracking</p>
+            </div>
+            <div class="popover-cta-row">
+              <a href="#signin" class="popover-primary-btn" role="menuitem">Sign In</a>
+              <a href="#register" class="popover-secondary-btn" role="menuitem">Register</a>
+            </div>
+            <ul class="popover-links">
+              <li><a href="#profile" class="popover-link" role="menuitem">My Profile</a></li>
+              <li><a href="#orders" class="popover-link" role="menuitem">My Orders</a></li>
+              <li><a href="#saved" class="popover-link" role="menuitem">Saved Addresses</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Wishlist -->
+        <div class="action-item action-item--wishlist" data-popover-root>
+          <button type="button" class="action-btn action-btn--wishlist" id="wishlistBtn" aria-label="Wishlist"
+            aria-expanded="false" aria-haspopup="true" aria-controls="wishlistMenu" title="Wishlist">
+            <span class="action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                </path>
+              </svg>
+            </span>
+            <span class="action-label action-label--wishlist">Wishlist</span>
+          </button>
+
+          <div class="header-popover status-popover" id="wishlistMenu" role="dialog" aria-labelledby="wishlistBtn"
+            hidden>
+            <div class="popover-header">
+              <p class="popover-title">Your Wishlist</p>
+              <p class="popover-subtitle">No saved items yet. Tap the heart icon on products to save them here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shopping Cart with Item Count -->
+        <div class="action-item action-item--cart" data-popover-root>
+          <button type="button" class="action-btn action-btn--cart" id="cartBtn" aria-label="Shopping Cart, 0 items"
+            aria-expanded="false" aria-haspopup="true" aria-controls="cartMenu" title="Shopping Cart">
+            <span class="cart-icon-wrap" aria-hidden="true">
+              <span class="action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <circle cx="9" cy="20" r="1.5"></circle>
+                  <circle cx="18" cy="20" r="1.5"></circle>
+                  <path d="M2.5 3.5h2.4l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.6a1.8 1.8 0 0 0 1.7-1.3l1.6-6.3H6.2"></path>
+                </svg>
+              </span>
+              <span class="cart-badge" id="cartBadge">0</span>
+            </span>
+            <span class="action-label action-label--cart">Cart</span>
+          </button>
+
+          <div class="header-popover status-popover" id="cartMenu" role="dialog" aria-labelledby="cartBtn" hidden>
+            <div class="popover-header">
+              <p class="popover-title">Shopping Cart (<span id="cartPopoverCount">0</span>)</p>
+              <p class="popover-subtitle" id="cartPopoverMessage">Your shopping cart is currently empty.</p>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Category Navigation Section -->
+  <nav class="category-nav" id="categoryNav" aria-label="Product categories">
+    <div class="category-nav-container">
+      <ul class="category-nav-list">
+        <li class="category-nav-item"><a href="#fashion" class="category-link is-active" aria-current="page"
+            data-category="fashion">Fashion</a></li>
+        <li class="category-nav-item"><a href="#electronics" class="category-link"
+            data-category="electronics">Electronics</a></li>
+        <li class="category-nav-item"><a href="#mobiles" class="category-link" data-category="mobiles">Mobiles</a></li>
+        <li class="category-nav-item"><a href="#home-kitchen" class="category-link" data-category="home-kitchen">Home
+            &amp; Kitchen</a></li>
+        <li class="category-nav-item"><a href="#beauty" class="category-link" data-category="beauty">Beauty</a></li>
+        <li class="category-nav-item"><a href="#footwear" class="category-link" data-category="footwear">Footwear</a>
+        </li>
+        <li class="category-nav-item"><a href="#jewellery" class="category-link" data-category="jewellery">Jewellery</a>
+        </li>
+        <li class="category-nav-item"><a href="#grocery" class="category-link" data-category="grocery">Grocery</a></li>
+        <li class="category-nav-item"><a href="#toys-baby" class="category-link" data-category="toys-baby">Toys &amp;
+            Baby</a></li>
+        <li class="category-nav-item"><a href="#sports-fitness" class="category-link"
+            data-category="sports-fitness">Sports &amp; Fitness</a></li>
+        <li class="category-nav-item"><a href="#bags-accessories" class="category-link"
+            data-category="bags-accessories">Bags &amp; Accessories</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Mobile/Tablet Slide-Out Category Navigation Drawer (<= 991px) -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile category navigation" aria-hidden="true">
+    <div class="mobile-nav-header">
+      <span class="mobile-nav-title">All Categories</span>
+      <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-nav-body" aria-label="Mobile product categories">
+      <ul class="mobile-nav-list" id="mobileNavList"></ul>
+    </nav>
+
+    <div class="mobile-nav-footer">
+      <a href="#account" class="mobile-nav-utility-link" data-drawer-close>My Account</a>
+      <a href="#wishlist" class="mobile-nav-utility-link" data-drawer-close>Wishlist</a>
+    </div>
+  </aside>
+
+  <main class="page-canvas">
+    <!-- Homepage Hero Banner Section -->
+    <section class="hero-banner" id="heroBanner" aria-labelledby="heroHeading">
+      <!-- Layered Decorative Backdrop Patterns & Wave Curves -->
+      <div class="hero-backdrop-decor" aria-hidden="true">
+        <div class="hero-glow hero-glow--blue"></div>
+        <div class="hero-glow hero-glow--orange"></div>
+        <svg class="hero-pattern-dots" viewBox="0 0 240 240" width="220" height="220">
+          <defs>
+            <pattern id="heroDotsOrange" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="2.2" fill="#f97316" fill-opacity="0.34" />
+            </pattern>
+          </defs>
+          <rect width="240" height="240" fill="url(#heroDotsOrange)" />
+        </svg>
+        <svg class="hero-pattern-lines" viewBox="0 0 320 120" width="300" height="110">
+          <path d="M0 95 Q 80 25, 160 75 T 320 40" fill="none" stroke="rgba(125, 211, 252, 0.25)" stroke-width="2" />
+          <path d="M0 112 Q 95 45, 185 88 T 320 60" fill="none" stroke="rgba(249, 115, 22, 0.24)" stroke-width="1.5"
+            stroke-dasharray="5 6" />
+        </svg>
+        <div class="nm-bottom-wave" data-nm-wave="hero" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <p class="hero-eyebrow">YOUR ONE-STOP SHOPPING DESTINATION</p>
+
+          <h1 class="hero-heading" id="heroHeading">
+            <span class="hero-heading-lead">Everything You Love.</span>
+            <span class="hero-heading-highlight">All in One Place.</span>
+          </h1>
+
+          <p class="hero-description">
+            Discover the latest trends, smart electronics and everyday essentials. Shop your favourites with NOVAMART.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#fashion" class="hero-cta-btn" id="heroShopNowBtn">
+              <span>Explore Now</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="products.html?filter=deals" class="hero-secondary-btn">
+              <span>View Offers</span>
+            </a>
+          </div>
+
+          <ul class="hero-trust-strip" aria-label="Marketplace highlights">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>Trusted Quality</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="3" width="15" height="13" rx="1" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+              <span>Fast Dispatch</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Easy Returns</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-ltk-showcase" id="heroShowcaseStage">
+            <!-- Left Half: Bento-Style Collage of Rounded Photo Tiles & Accent Color Blocks -->
+            <div class="hero-ltk-bento" aria-label="Curated category photo collage">
+              <div class="hero-bento-band hero-bento-band--top">
+                <div class="hero-bento-stack">
+                  <div class="hero-bento-block hero-bento-block--sky" aria-hidden="true">
+                    <svg class="hero-bento-pin-icon" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.6l-2.3-2.18a1.55 1.55 0 0 1 0-2.22 1.62 1.62 0 0 1 2.26 0l.04.04.04-.04a1.62 1.62 0 0 1 2.26 0 1.55 1.55 0 0 1 0 2.22L12 11.6z"/>
+                    </svg>
+                  </div>
+                  <a href="beauty.html" class="hero-bento-tile" aria-label="Shop Beauty collection">
+                    <img src="assets/images/categories/beauty.jpg" alt="Skincare and botanical beauty essentials" loading="eager">
+                  </a>
+                </div>
+
+                <a href="fashion.html" class="hero-bento-tile hero-bento-tile--feature" aria-label="Shop Fashion collection">
+                  <img src="assets/images/categories/fashion.jpg" alt="Contemporary fashion outerwear editorial look" loading="eager">
+                </a>
+
+                <div class="hero-bento-stack">
+                  <a href="womens-fashion.html" class="hero-bento-tile" aria-label="Shop Womens Fashion">
+                    <img src="assets/images/categories/womens-fashion.jpg" alt="Refined womenswear silhouettes" loading="eager">
+                  </a>
+                  <div class="hero-bento-block hero-bento-block--amber" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <div class="hero-bento-band hero-bento-band--bottom">
+                <a href="home-kitchen.html" class="hero-bento-tile hero-bento-tile--home" aria-label="Shop Home and Kitchen">
+                  <img src="assets/images/categories/home-kitchen.jpg" alt="Minimalist home and kitchen interior pieces" loading="eager">
+                </a>
+
+                <div class="hero-bento-stack hero-bento-stack--compact">
+                  <a href="mens-fashion.html" class="hero-bento-tile" aria-label="Shop Mens Fashion">
+                    <img src="assets/images/categories/mens-fashion.jpg" alt="Menswear everyday tailoring" loading="eager">
+                  </a>
+                  <div class="hero-bento-block hero-bento-block--ice" aria-hidden="true"></div>
+                </div>
+
+                <a href="jewellery.html" class="hero-bento-tile hero-bento-tile--tall" aria-label="Shop Fine Jewellery">
+                  <img src="assets/images/categories/jewellery.jpg" alt="Curated jewellery and accessories" loading="eager">
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Half: Vertical Smartphone Frame Mockup Showing Shoppable Creator Feed -->
+            <div class="hero-ltk-phone-backdrop" id="heroPhoneStage">
+              <div class="hero-phone-device" id="heroPhoneDevice">
+                <div class="hero-phone-screen">
+                  <img src="assets/images/categories/womens-fashion.jpg"
+                    alt="Creator lookbook video feed preview on NOVAMART app"
+                    class="hero-phone-feed-img" id="heroPhoneFeedImg">
+                  <div class="hero-phone-scrim" aria-hidden="true"></div>
+
+                  <!-- Status Bar & Top Interactive Feed Switcher -->
+                  <div class="hero-phone-top">
+                    <div class="hero-phone-statusbar" aria-hidden="true">
+                      <span class="hero-phone-time">9:41</span>
+                      <span class="hero-phone-notch"></span>
+                      <span class="hero-phone-signals">5G</span>
+                    </div>
+                    <div class="hero-phone-tabs" role="tablist" aria-label="Creator feed filter tabs">
+                      <button type="button" class="hero-phone-tab" role="tab" aria-selected="false" data-feed="trending">Trending</button>
+                      <button type="button" class="hero-phone-tab is-active" role="tab" aria-selected="true" data-feed="foryou">For You</button>
+                      <button type="button" class="hero-phone-tab" role="tab" aria-selected="false" data-feed="deals">Deals</button>
+                    </div>
+                  </div>
+
+                  <!-- Right Social Overlay Actions -->
+                  <div class="hero-phone-rail" aria-hidden="true">
+                    <span class="hero-phone-rail-btn">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                      </svg>
+                      <em id="heroPhoneLikes">2.4k</em>
+                    </span>
+                    <span class="hero-phone-rail-btn">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                      </svg>
+                    </span>
+                    <span class="hero-phone-rail-btn">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                      </svg>
+                    </span>
+                  </div>
+
+                  <!-- Bottom Creator Info & Shoppable Product Card -->
+                  <div class="hero-phone-bottom">
+                    <a href="fashion.html" class="hero-phone-product-pill" id="heroPhoneProductLink">
+                      <div class="hero-phone-product-meta">
+                        <strong id="heroPhoneProductName">Tailored Autumn Look</strong>
+                        <span id="heroPhoneProductPrice">&#8377;2,799 &bull; Free Ship</span>
+                      </div>
+                      <span class="hero-phone-shop-cta">Shop</span>
+                    </a>
+
+                    <div class="hero-phone-creator">
+                      <span class="hero-phone-avatar" aria-hidden="true">NM</span>
+                      <div class="hero-phone-creator-text">
+                        <strong id="heroPhoneCreatorHandle">@novastudio</strong>
+                        <span id="heroPhoneCreatorCaption">Linen &amp; tailored separates drop</span>
+                      </div>
+                    </div>
+
+                    <div class="hero-phone-navbar" aria-hidden="true">
+                      <span class="is-current">Home</span>
+                      <span>Discover</span>
+                      <span>Feed</span>
+                      <span>Saved</span>
+                      <span>Bag</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category Section (Interactive Tabbed Showcase) -->
+    <section class="shop-categories" id="shopByCategory" aria-labelledby="shopCategoriesHeading">
+      <div class="shop-categories-container">
+        <header class="section-header">
+          <p class="section-eyebrow">EXPLORE OUR COLLECTION</p>
+          <h2 class="section-heading" id="shopCategoriesHeading">Shop by Category</h2>
+          <p class="section-description">Discover everything you need, all in one place.</p>
+        </header>
+
+        <div class="cat-showcase-split" id="categoryTabsShowcase">
+          <!-- Left Column: Stacked Reference Tab Cards -->
+          <div class="cat-tabs-list" role="tablist" aria-label="Featured shopping categories" id="catTabList">
+            <button type="button" class="cat-tab-card is-active" role="tab" aria-selected="true" data-tab-index="0"
+              data-cat-accent="amber" data-cat-num="01" data-cat-code="STYLE" data-cat-title="Fashion"
+              data-cat-desc="Tailored outerwear, contemporary denim, and seasonal wardrobe staples curated for everyday wear."
+              data-cat-img="assets/images/categories/fashion.jpg" data-cat-alt="Fashion apparel and shopping collection"
+              data-cat-href="fashion.html">
+              <span class="cat-tab-strip" aria-hidden="true"></span>
+              <span class="cat-tab-index">
+                <span class="cat-tab-num">01</span>
+                <span class="cat-tab-code">STYLE</span>
+              </span>
+              <span class="cat-tab-divider" aria-hidden="true"></span>
+              <span class="cat-tab-copy">
+                <span class="cat-tab-heading">FASHION</span>
+                <span class="cat-tab-sub">Curated apparel, tailored outerwear, and versatile seasonal staples.</span>
+              </span>
+              <span class="cat-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="cat-tab-card" role="tab" aria-selected="false" data-tab-index="1"
+              data-cat-accent="orange" data-cat-num="02" data-cat-code="TECH" data-cat-title="Electronics"
+              data-cat-desc="Studio wireless headphones, 4K creator cameras, mechanical keyboards, and smart desk hardware."
+              data-cat-img="assets/images/categories/electronics.jpg"
+              data-cat-alt="Wireless headphones and modern electronics" data-cat-href="electronics.html">
+              <span class="cat-tab-strip" aria-hidden="true"></span>
+              <span class="cat-tab-index">
+                <span class="cat-tab-num">02</span>
+                <span class="cat-tab-code">TECH</span>
+              </span>
+              <span class="cat-tab-divider" aria-hidden="true"></span>
+              <span class="cat-tab-copy">
+                <span class="cat-tab-heading">ELECTRONICS</span>
+                <span class="cat-tab-sub">Precision audio, mirrorless imaging, and tactile productivity tech.</span>
+              </span>
+              <span class="cat-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                  <path
+                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="cat-tab-card" role="tab" aria-selected="false" data-tab-index="2"
+              data-cat-accent="lime" data-cat-num="03" data-cat-code="LIVING" data-cat-title="Home &amp; Kitchen"
+              data-cat-desc="Kiln-fired ceramic dining sets, sunlit interior textiles, and precision pour-over brewing tools."
+              data-cat-img="assets/images/categories/home-kitchen.jpg"
+              data-cat-alt="Modern kitchenware and living essentials" data-cat-href="home-kitchen.html">
+              <span class="cat-tab-strip" aria-hidden="true"></span>
+              <span class="cat-tab-index">
+                <span class="cat-tab-num">03</span>
+                <span class="cat-tab-code">LIVING</span>
+              </span>
+              <span class="cat-tab-divider" aria-hidden="true"></span>
+              <span class="cat-tab-copy">
+                <span class="cat-tab-heading">HOME &amp; KITCHEN</span>
+                <span class="cat-tab-sub">Architectural accents, cookware, and calming dining essentials.</span>
+              </span>
+              <span class="cat-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="cat-tab-card" role="tab" aria-selected="false" data-tab-index="3"
+              data-cat-accent="cyan" data-cat-num="04" data-cat-code="CARE" data-cat-title="Beauty"
+              data-cat-desc="Botanical clarifying cleansers, richly pigmented mineral palettes, and warm evening fragrances."
+              data-cat-img="assets/images/categories/beauty.jpg"
+              data-cat-alt="Cosmetics, makeup brushes, and skincare essentials" data-cat-href="beauty.html">
+              <span class="cat-tab-strip" aria-hidden="true"></span>
+              <span class="cat-tab-index">
+                <span class="cat-tab-num">04</span>
+                <span class="cat-tab-code">CARE</span>
+              </span>
+              <span class="cat-tab-divider" aria-hidden="true"></span>
+              <span class="cat-tab-copy">
+                <span class="cat-tab-heading">BEAUTY</span>
+                <span class="cat-tab-sub">Gentle botanical skincare, brushes, and everyday fragrance picks.</span>
+              </span>
+              <span class="cat-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L12 13.5 7.8 16l1.1-4.8-3.7-3.2 4.9-.4L12 3z" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="cat-tab-card" role="tab" aria-selected="false" data-tab-index="4"
+              data-cat-accent="magenta" data-cat-num="05" data-cat-code="STRIDE" data-cat-title="Footwear"
+              data-cat-desc="Suede Chelsea boots, sculpted street high-tops, and breathable all-day walking silhouettes."
+              data-cat-img="assets/images/categories/footwear.jpg" data-cat-alt="Modern lifestyle and athletic footwear"
+              data-cat-href="footwear.html">
+              <span class="cat-tab-strip" aria-hidden="true"></span>
+              <span class="cat-tab-index">
+                <span class="cat-tab-num">05</span>
+                <span class="cat-tab-code">STRIDE</span>
+              </span>
+              <span class="cat-tab-divider" aria-hidden="true"></span>
+              <span class="cat-tab-copy">
+                <span class="cat-tab-heading">FOOTWEAR</span>
+                <span class="cat-tab-sub">Supportive trainers, street high-tops, and handcrafted boots.</span>
+              </span>
+              <span class="cat-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M4 17h16v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2z" />
+                  <path d="M4 17l3-9h5l2 4c2 1 5 2 6 5H4z" />
+                </svg>
+              </span>
+            </button>
+
+            <button type="button" class="cat-tab-card" role="tab" aria-selected="false" data-tab-index="5"
+              data-cat-accent="purple" data-cat-num="06" data-cat-code="FINE" data-cat-title="Jewellery"
+              data-cat-desc="18k gold-vermeil statement rings, faceted crystal charms, and keepsake heirloom designs."
+              data-cat-img="assets/images/categories/jewellery.jpg" data-cat-alt="Fine gold and gemstone jewellery"
+              data-cat-href="jewellery.html">
+              <span class="cat-tab-strip" aria-hidden="true"></span>
+              <span class="cat-tab-index">
+                <span class="cat-tab-num">06</span>
+                <span class="cat-tab-code">FINE</span>
+              </span>
+              <span class="cat-tab-divider" aria-hidden="true"></span>
+              <span class="cat-tab-copy">
+                <span class="cat-tab-heading">JEWELLERY</span>
+                <span class="cat-tab-sub">Timeless rings, luminous pendants, and sculptural finishes.</span>
+              </span>
+              <span class="cat-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="6 3 18 3 22 9 12 22 2 9 6 3" />
+                  <line x1="2" y1="9" x2="22" y2="9" />
+                  <line x1="12" y1="22" x2="8" y2="9" />
+                  <line x1="12" y1="22" x2="16" y2="9" />
+                </svg>
+              </span>
+            </button>
+          </div>
+
+          <!-- Right Column: Animated Active Category Image Showcase -->
+          <div class="cat-showcase-panel" id="catShowcasePanel" role="tabpanel" aria-live="polite">
+            <div class="cat-showcase-media">
+              <img src="assets/images/categories/fashion.jpg" alt="Fashion apparel and shopping collection" width="800"
+                height="600" class="cat-showcase-img" id="catShowcaseImg">
+              <div class="cat-showcase-scrim" aria-hidden="true"></div>
+              <span class="cat-showcase-pill" id="catShowcaseBadge">01 / STYLE</span>
+            </div>
+
+            <div class="cat-showcase-caption" id="catShowcaseCaption">
+              <div class="cat-showcase-text">
+                <h3 class="cat-showcase-title" id="catShowcaseTitle">Fashion</h3>
+                <p class="cat-showcase-desc" id="catShowcaseDesc">
+                  Tailored outerwear, contemporary denim, and seasonal wardrobe staples curated for everyday wear.
+                </p>
+              </div>
+              <div class="cat-showcase-actions">
+                <a href="fashion.html" class="nm-btn nm-btn--primary cat-showcase-cta" id="catShowcaseCta">
+                  <span>Explore Fashion</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </a>
+                <a href="products.html" class="cat-showcase-all-link">All Categories &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Categories (Asymmetric 12-Column Bento Showcase) -->
+    <section class="home-section bento-categories-section" id="productCategories"
+      aria-labelledby="productCategoriesHeading">
+      <div class="section-container">
+        <header class="bento-categories-header">
+          <h2 class="section-heading bento-categories-heading" id="productCategoriesHeading">Product Categories</h2>
+        </header>
+
+        <div class="bento-categories-grid" id="bentoCategoriesGrid">
+          <!-- Row 1 Left: Wide Landscape (6 cols) -->
+          <article class="bento-cat-card bento-cat-card--wide bento-cat-card--pearl">
+            <div class="bento-cat-copy">
+              <span class="bento-cat-kicker bento-cat-kicker--royal">Home &amp; Kitchen</span>
+              <h3 class="bento-cat-title">MODERN LIVING</h3>
+              <a href="home-kitchen.html" class="bento-cat-btn bento-cat-btn--navy">
+                <span>SHOP NOW</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="bento-cat-visual">
+              <img src="assets/images/categories/home-kitchen.jpg" alt="Modern living tableware and kitchenware"
+                width="800" height="600" loading="lazy" class="bento-cat-img">
+            </div>
+          </article>
+
+          <!-- Row 1 Mid: Portrait (3 cols) -->
+          <a href="footwear.html" class="bento-cat-card bento-cat-card--narrow bento-cat-card--sky">
+            <div class="bento-cat-copy">
+              <span class="bento-cat-kicker bento-cat-kicker--royal">Clothing &amp; Shoes</span>
+              <h3 class="bento-cat-title">SNEAKERS</h3>
+            </div>
+            <div class="bento-cat-visual">
+              <img src="assets/images/products/sneakers-sport.jpg" alt="Streetwear sneakers" width="800" height="600"
+                loading="lazy" class="bento-cat-img">
+            </div>
+          </a>
+
+          <!-- Row 1 Right: Portrait (3 cols) -->
+          <a href="toys-baby.html" class="bento-cat-card bento-cat-card--narrow bento-cat-card--cream">
+            <div class="bento-cat-copy">
+              <span class="bento-cat-kicker bento-cat-kicker--amber">Toys &amp; Baby</span>
+              <h3 class="bento-cat-title">WOODEN TOYS</h3>
+            </div>
+            <div class="bento-cat-visual">
+              <img src="assets/images/inner/prod-wooden-toys.jpg" alt="Wooden Montessori baby toys" width="800"
+                height="600" loading="lazy" class="bento-cat-img">
+            </div>
+          </a>
+
+          <!-- Row 2 Left: Portrait (3 cols) -->
+          <a href="electronics.html" class="bento-cat-card bento-cat-card--narrow bento-cat-card--linen">
+            <div class="bento-cat-copy">
+              <span class="bento-cat-kicker bento-cat-kicker--taupe">Tech &amp; Audio</span>
+              <h3 class="bento-cat-title">HEADPHONES</h3>
+            </div>
+            <div class="bento-cat-visual">
+              <img src="assets/images/products/headphones-anc.jpg" alt="Wireless studio headphones" width="800"
+                height="600" loading="lazy" class="bento-cat-img">
+            </div>
+          </a>
+
+          <!-- Row 2 Mid: Portrait (3 cols) -->
+          <a href="bags-accessories.html" class="bento-cat-card bento-cat-card--narrow bento-cat-card--mint">
+            <div class="bento-cat-copy">
+              <span class="bento-cat-kicker bento-cat-kicker--sage">Carry &amp; Travel</span>
+              <h3 class="bento-cat-title">SATCHEL BAGS</h3>
+            </div>
+            <div class="bento-cat-visual">
+              <img src="assets/images/categories/bags-accessories.jpg" alt="Structured pebbled leather satchel"
+                width="800" height="600" loading="lazy" class="bento-cat-img">
+            </div>
+          </a>
+
+          <!-- Row 2 Right: Wide Landscape (6 cols) -->
+          <article class="bento-cat-card bento-cat-card--wide bento-cat-card--blush">
+            <div class="bento-cat-copy">
+              <span class="bento-cat-kicker bento-cat-kicker--coral">Jewellery &amp; Accessories</span>
+              <h3 class="bento-cat-title">STATEMENT RING</h3>
+              <a href="jewellery.html" class="bento-cat-btn bento-cat-btn--orange">
+                <span>SHOP NOW</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+            <div class="bento-cat-visual">
+              <img src="assets/images/categories/jewellery.jpg" alt="Gold filigree statement ring" width="800"
+                height="600" loading="lazy" class="bento-cat-img">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Featured Products Section -->
+    <section class="home-section featured-section" id="featuredProducts" aria-labelledby="featuredHeading">
+      <div class="section-container">
+        <header class="section-header">
+          <p class="section-eyebrow">CURATED PICKS</p>
+          <h2 class="section-heading" id="featuredHeading">Featured Products</h2>
+          <p class="section-description">Explore our handpicked products just for you.</p>
+        </header>
+
+        <div class="product-grid product-grid--four" id="featuredGrid">
+          <article class="product-card" data-product-id="feat-1" data-title="Studio ANC Wireless Headphones"
+            data-category="Electronics" data-price="6,499" data-original="9,999" data-discount="35% OFF"
+            data-rating="4.8" data-reviews="128" data-badge="Best Seller"
+            data-image="assets/images/products/headphones-anc.jpg">
+            <div class="product-media">
+              <img src="assets/images/products/headphones-anc.jpg" alt="Studio ANC Wireless Headphones" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--orange">Best Seller</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Studio ANC Wireless Headphones to wishlist" aria-pressed="false"
+                  title="Save to Wishlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Studio ANC Wireless Headphones" title="Quick View">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating" aria-label="Rated 4.8 out of 5 based on 128 reviews">
+                <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="rating-value">4.8</span>
+                <span class="rating-count">(128)</span>
+              </div>
+              <h3 class="product-title">Studio ANC Wireless Headphones</h3>
+              <div class="product-pricing">
+                <span class="price-current">&#8377;6,499</span>
+                <span class="price-original">&#8377;9,999</span>
+                <span class="price-discount">35% OFF</span>
+              </div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="feat-2" data-title="Minimalist Classic Wristwatch"
+            data-category="Men's Fashion" data-price="4,299" data-original="5,999" data-discount="28% OFF"
+            data-rating="4.7" data-reviews="94" data-badge="Featured"
+            data-image="assets/images/products/watch-classic.jpg">
+            <div class="product-media">
+              <img src="assets/images/products/watch-classic.jpg" alt="Minimalist Classic Wristwatch" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--royal">Featured</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Minimalist Classic Wristwatch to wishlist" aria-pressed="false"
+                  title="Save to Wishlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Minimalist Classic Wristwatch" title="Quick View">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating" aria-label="Rated 4.7 out of 5 based on 94 reviews">
+                <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="rating-value">4.7</span>
+                <span class="rating-count">(94)</span>
+              </div>
+              <h3 class="product-title">Minimalist Classic Wristwatch</h3>
+              <div class="product-pricing">
+                <span class="price-current">&#8377;4,299</span>
+                <span class="price-original">&#8377;5,999</span>
+                <span class="price-discount">28% OFF</span>
+              </div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="feat-3" data-title="Artisan Woven Crossbody Bag"
+            data-category="Bags &amp; Accessories" data-price="2,799" data-original="3,999" data-discount="30% OFF"
+            data-rating="4.9" data-reviews="76" data-badge="New Arrival"
+            data-image="assets/images/products/handbag-tote.jpg">
+            <div class="product-media">
+              <img src="assets/images/products/handbag-tote.jpg" alt="Artisan Woven Crossbody Bag" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--royal">New Arrival</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Artisan Woven Crossbody Bag to wishlist" aria-pressed="false"
+                  title="Save to Wishlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Artisan Woven Crossbody Bag" title="Quick View">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating" aria-label="Rated 4.9 out of 5 based on 76 reviews">
+                <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="rating-value">4.9</span>
+                <span class="rating-count">(76)</span>
+              </div>
+              <h3 class="product-title">Artisan Woven Crossbody Bag</h3>
+              <div class="product-pricing">
+                <span class="price-current">&#8377;2,799</span>
+                <span class="price-original">&#8377;3,999</span>
+                <span class="price-discount">30% OFF</span>
+              </div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card" data-product-id="feat-4" data-title="Mirrorless 4K Creator Camera"
+            data-category="Electronics" data-price="54,990" data-original="64,990" data-discount="15% OFF"
+            data-rating="4.9" data-reviews="64" data-badge="Best Seller"
+            data-image="assets/images/products/camera-mirrorless.jpg">
+            <div class="product-media">
+              <img src="assets/images/products/camera-mirrorless.jpg" alt="Mirrorless 4K Creator Camera" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--orange">Best Seller</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Mirrorless 4K Creator Camera to wishlist" aria-pressed="false"
+                  title="Save to Wishlist">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Mirrorless 4K Creator Camera" title="Quick View">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating" aria-label="Rated 4.9 out of 5 based on 64 reviews">
+                <span class="rating-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="rating-value">4.9</span>
+                <span class="rating-count">(64)</span>
+              </div>
+              <h3 class="product-title">Mirrorless 4K Creator Camera</h3>
+              <div class="product-pricing">
+                <span class="price-current">&#8377;54,990</span>
+                <span class="price-original">&#8377;64,990</span>
+                <span class="price-discount">15% OFF</span>
+              </div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Trending Products Carousel Section -->
+    <section class="home-section home-section--tint trending-section" id="trendingProducts"
+      aria-labelledby="trendingHeading">
+      <div class="section-container">
+        <div class="section-header-row">
+          <div class="section-header section-header--left">
+            <p class="section-eyebrow">IN DEMAND RIGHT NOW</p>
+            <h2 class="section-heading" id="trendingHeading">Trending Now</h2>
+            <p class="section-description">Discover what's popular and in demand.</p>
+          </div>
+          <div class="carousel-controls" aria-label="Trending products navigation">
+            <button type="button" class="carousel-btn" id="trendingPrev" aria-label="Previous trending products">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" id="trendingNext" aria-label="Next trending products">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="trending-carousel-viewport">
+          <div class="trending-track" id="trendingTrack" tabindex="0" aria-label="Trending products list">
+            <article class="product-card product-card--carousel" data-product-id="trend-1"
+              data-title="Streetwear High-Top Sneakers" data-category="Footwear" data-price="3,999"
+              data-original="5,499" data-discount="27% OFF" data-rating="4.8" data-reviews="142" data-badge="Trending"
+              data-image="assets/images/products/sneakers-sport.jpg">
+              <div class="product-media">
+                <img src="assets/images/products/sneakers-sport.jpg" alt="Streetwear High-Top Sneakers" width="800"
+                  height="600" loading="lazy" class="product-img">
+                <span class="product-badge product-badge--orange">Trending</span>
+                <div class="product-floating-actions">
+                  <button type="button" class="product-icon-btn product-wishlist-btn"
+                    aria-label="Add Streetwear High-Top Sneakers to wishlist" aria-pressed="false"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                      </path>
+                    </svg></button>
+                  <button type="button" class="product-icon-btn product-quickview-btn"
+                    aria-label="Quick view Streetwear High-Top Sneakers"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg></button>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-rating"><span class="rating-stars"
+                    aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                    class="rating-value">4.8</span><span class="rating-count">(142)</span></div>
+                <h3 class="product-title">Streetwear High-Top Sneakers</h3>
+                <div class="product-pricing"><span class="price-current">&#8377;3,999</span><span
+                    class="price-original">&#8377;5,499</span><span class="price-discount">27% OFF</span></div>
+                <button type="button" class="product-add-btn">Add to Cart</button>
+              </div>
+            </article>
+
+            <article class="product-card product-card--carousel" data-product-id="trend-2"
+              data-title="Carbon Pulse Wireless Earbuds" data-category="Mobiles &amp; Accessories" data-price="2,499"
+              data-original="3,999" data-discount="38% OFF" data-rating="4.6" data-reviews="185" data-badge="Trending"
+              data-image="assets/images/products/earbuds-pro.jpg">
+              <div class="product-media">
+                <img src="assets/images/products/earbuds-pro.jpg" alt="Carbon Pulse Wireless Earbuds" width="800"
+                  height="600" loading="lazy" class="product-img">
+                <span class="product-badge product-badge--orange">Trending</span>
+                <div class="product-floating-actions">
+                  <button type="button" class="product-icon-btn product-wishlist-btn"
+                    aria-label="Add Carbon Pulse Wireless Earbuds to wishlist" aria-pressed="false"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                      </path>
+                    </svg></button>
+                  <button type="button" class="product-icon-btn product-quickview-btn"
+                    aria-label="Quick view Carbon Pulse Wireless Earbuds"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg></button>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-rating"><span class="rating-stars"
+                    aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                    class="rating-value">4.6</span><span class="rating-count">(185)</span></div>
+                <h3 class="product-title">Carbon Pulse Wireless Earbuds</h3>
+                <div class="product-pricing"><span class="price-current">&#8377;2,499</span><span
+                    class="price-original">&#8377;3,999</span><span class="price-discount">38% OFF</span></div>
+                <button type="button" class="product-add-btn">Add to Cart</button>
+              </div>
+            </article>
+
+            <article class="product-card product-card--carousel" data-product-id="trend-3"
+              data-title="Clubline Polarized Sunglasses" data-category="Fashion" data-price="1,599"
+              data-original="2,299" data-discount="30% OFF" data-rating="4.7" data-reviews="68" data-badge="Trending"
+              data-image="assets/images/products/sunglasses-aviator.jpg">
+              <div class="product-media">
+                <img src="assets/images/products/sunglasses-aviator.jpg" alt="Clubline Polarized Sunglasses" width="800"
+                  height="600" loading="lazy" class="product-img">
+                <span class="product-badge product-badge--royal">Hot Pick</span>
+                <div class="product-floating-actions">
+                  <button type="button" class="product-icon-btn product-wishlist-btn"
+                    aria-label="Add Clubline Polarized Sunglasses to wishlist" aria-pressed="false"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                      </path>
+                    </svg></button>
+                  <button type="button" class="product-icon-btn product-quickview-btn"
+                    aria-label="Quick view Clubline Polarized Sunglasses"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg></button>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-rating"><span class="rating-stars"
+                    aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                    class="rating-value">4.7</span><span class="rating-count">(68)</span></div>
+                <h3 class="product-title">Clubline Polarized Sunglasses</h3>
+                <div class="product-pricing"><span class="price-current">&#8377;1,599</span><span
+                    class="price-original">&#8377;2,299</span><span class="price-discount">30% OFF</span></div>
+                <button type="button" class="product-add-btn">Add to Cart</button>
+              </div>
+            </article>
+
+            <article class="product-card product-card--carousel" data-product-id="trend-4"
+              data-title="Nomad Urban Canvas Backpack" data-category="Bags &amp; Accessories" data-price="3,199"
+              data-original="4,499" data-discount="29% OFF" data-rating="4.8" data-reviews="112" data-badge="Trending"
+              data-image="assets/images/products/backpack-urban.jpg">
+              <div class="product-media">
+                <img src="assets/images/products/backpack-urban.jpg" alt="Nomad Urban Canvas Backpack" width="800"
+                  height="600" loading="lazy" class="product-img">
+                <span class="product-badge product-badge--orange">Trending</span>
+                <div class="product-floating-actions">
+                  <button type="button" class="product-icon-btn product-wishlist-btn"
+                    aria-label="Add Nomad Urban Canvas Backpack to wishlist" aria-pressed="false"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                      </path>
+                    </svg></button>
+                  <button type="button" class="product-icon-btn product-quickview-btn"
+                    aria-label="Quick view Nomad Urban Canvas Backpack"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg></button>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-rating"><span class="rating-stars"
+                    aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                    class="rating-value">4.8</span><span class="rating-count">(112)</span></div>
+                <h3 class="product-title">Nomad Urban Canvas Backpack</h3>
+                <div class="product-pricing"><span class="price-current">&#8377;3,199</span><span
+                    class="price-original">&#8377;4,499</span><span class="price-discount">29% OFF</span></div>
+                <button type="button" class="product-add-btn">Add to Cart</button>
+              </div>
+            </article>
+
+            <article class="product-card product-card--carousel" data-product-id="trend-5"
+              data-title="Studio Wired In-Ear Monitors" data-category="Electronics" data-price="1,299"
+              data-original="1,999" data-discount="35% OFF" data-rating="4.5" data-reviews="89" data-badge="Popular"
+              data-image="assets/images/products/headphones-studio.jpg">
+              <div class="product-media">
+                <img src="assets/images/products/headphones-studio.jpg" alt="Studio Wired In-Ear Monitors" width="800"
+                  height="600" loading="lazy" class="product-img">
+                <span class="product-badge product-badge--royal">Popular</span>
+                <div class="product-floating-actions">
+                  <button type="button" class="product-icon-btn product-wishlist-btn"
+                    aria-label="Add Studio Wired In-Ear Monitors to wishlist" aria-pressed="false"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                      </path>
+                    </svg></button>
+                  <button type="button" class="product-icon-btn product-quickview-btn"
+                    aria-label="Quick view Studio Wired In-Ear Monitors"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg></button>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-rating"><span class="rating-stars"
+                    aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                    class="rating-value">4.5</span><span class="rating-count">(89)</span></div>
+                <h3 class="product-title">Studio Wired In-Ear Monitors</h3>
+                <div class="product-pricing"><span class="price-current">&#8377;1,299</span><span
+                    class="price-original">&#8377;1,999</span><span class="price-discount">35% OFF</span></div>
+                <button type="button" class="product-add-btn">Add to Cart</button>
+              </div>
+            </article>
+
+            <article class="product-card product-card--carousel" data-product-id="trend-6"
+              data-title="Gold Filigree Statement Ring" data-category="Jewellery" data-price="4,899"
+              data-original="6,499" data-discount="25% OFF" data-rating="4.9" data-reviews="53" data-badge="Trending"
+              data-image="assets/images/categories/jewellery.jpg">
+              <div class="product-media">
+                <img src="assets/images/categories/jewellery.jpg" alt="Gold Filigree Statement Ring" width="800"
+                  height="600" loading="lazy" class="product-img">
+                <span class="product-badge product-badge--orange">Trending</span>
+                <div class="product-floating-actions">
+                  <button type="button" class="product-icon-btn product-wishlist-btn"
+                    aria-label="Add Gold Filigree Statement Ring to wishlist" aria-pressed="false"><svg
+                      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path
+                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                      </path>
+                    </svg></button>
+                  <button type="button" class="product-icon-btn product-quickview-btn"
+                    aria-label="Quick view Gold Filigree Statement Ring"><svg viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg></button>
+                </div>
+              </div>
+              <div class="product-body">
+                <div class="product-rating"><span class="rating-stars"
+                    aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                    class="rating-value">4.9</span><span class="rating-count">(53)</span></div>
+                <h3 class="product-title">Gold Filigree Statement Ring</h3>
+                <div class="product-pricing"><span class="price-current">&#8377;4,899</span><span
+                    class="price-original">&#8377;6,499</span><span class="price-discount">25% OFF</span></div>
+                <button type="button" class="product-add-btn">Add to Cart</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Special Offers / Deals Section -->
+    <section class="deals-section" id="dealsSection" aria-labelledby="dealsHeading">
+      <div class="deals-bg-wrap" aria-hidden="true">
+        <img src="assets/images/banners/deals-bg.jpg" alt="" width="1600" height="900" loading="lazy"
+          class="deals-bg-img">
+        <div class="deals-overlay"></div>
+        <div class="nm-bottom-wave nm-bottom-wave--compact" data-nm-wave="deals" aria-hidden="true"></div>
+      </div>
+
+      <div class="section-container deals-container">
+        <div class="deals-content">
+          <p class="deals-eyebrow">SEASONAL SAVINGS</p>
+          <h2 class="deals-heading" id="dealsHeading">Deals You Don't Want to Miss</h2>
+          <p class="deals-highlight">Save Up to 40% on Smart Electronics, Audio &amp; Daily Tech</p>
+          <p class="deals-description">
+            Discover curated seasonal markdowns across top-rated marketplace essentials with genuine value and
+            dependable quality.
+          </p>
+          <a href="#featuredProducts" class="deals-cta-btn">
+            <span>Shop Deals</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. New Arrivals Section -->
+    <section class="home-section arrivals-section" id="freshArrivals" aria-labelledby="arrivalsHeading">
+      <div class="section-container">
+        <header class="section-header">
+          <p class="section-eyebrow">JUST LANDED</p>
+          <h2 class="section-heading" id="arrivalsHeading">Fresh Arrivals</h2>
+          <p class="section-description">Be the first to explore our latest collections.</p>
+        </header>
+
+        <div class="product-grid product-grid--four" id="arrivalsGrid">
+          <article class="product-card product-card--arrival" data-product-id="arr-1"
+            data-title="RGB Tactile Mechanical Keyboard" data-category="Electronics" data-price="5,299"
+            data-original="6,999" data-discount="24% OFF" data-rating="4.8" data-reviews="41" data-badge="New"
+            data-image="assets/images/products/keyboard-mech.jpg">
+            <div class="product-media product-media--masked">
+              <img src="assets/images/products/keyboard-mech.jpg" alt="RGB Tactile Mechanical Keyboard" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--royal">New</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add RGB Tactile Mechanical Keyboard to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view RGB Tactile Mechanical Keyboard"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.8</span><span class="rating-count">(41)</span></div>
+              <h3 class="product-title">RGB Tactile Mechanical Keyboard</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;5,299</span><span
+                  class="price-original">&#8377;6,999</span><span class="price-discount">24% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card product-card--arrival" data-product-id="arr-2"
+            data-title="Botanical Clarifying Facial Cleanser" data-category="Beauty" data-price="1,199"
+            data-original="1,499" data-discount="20% OFF" data-rating="4.9" data-reviews="34" data-badge="New"
+            data-image="assets/images/products/skincare-set.jpg">
+            <div class="product-media product-media--masked">
+              <img src="assets/images/products/skincare-set.jpg" alt="Botanical Clarifying Facial Cleanser" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--royal">New</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Botanical Clarifying Facial Cleanser to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Botanical Clarifying Facial Cleanser"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.9</span><span class="rating-count">(34)</span></div>
+              <h3 class="product-title">Botanical Clarifying Facial Cleanser</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;1,199</span><span
+                  class="price-original">&#8377;1,499</span><span class="price-discount">20% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card product-card--arrival" data-product-id="arr-3"
+            data-title="Minimalist Eyewear &amp; Desk Kit" data-category="Fashion" data-price="2,199"
+            data-original="2,999" data-discount="27% OFF" data-rating="4.7" data-reviews="29" data-badge="New"
+            data-image="assets/images/products/eyewear-minimal.jpg">
+            <div class="product-media product-media--masked">
+              <img src="assets/images/products/eyewear-minimal.jpg" alt="Minimalist Eyewear and Desk Kit" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--royal">New</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Minimalist Eyewear and Desk Kit to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Minimalist Eyewear and Desk Kit"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.7</span><span class="rating-count">(29)</span></div>
+              <h3 class="product-title">Minimalist Eyewear &amp; Desk Kit</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;2,199</span><span
+                  class="price-original">&#8377;2,999</span><span class="price-discount">27% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card product-card--arrival" data-product-id="arr-4"
+            data-title="Crimson Eveningwear Ensemble" data-category="Women's Fashion" data-price="6,999"
+            data-original="8,999" data-discount="22% OFF" data-rating="4.8" data-reviews="19" data-badge="New"
+            data-image="assets/images/categories/womens-fashion.jpg">
+            <div class="product-media product-media--masked">
+              <img src="assets/images/categories/womens-fashion.jpg" alt="Crimson Eveningwear Ensemble" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--royal">New</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Crimson Eveningwear Ensemble to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Crimson Eveningwear Ensemble"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.8</span><span class="rating-count">(19)</span></div>
+              <h3 class="product-title">Crimson Eveningwear Ensemble</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;6,999</span><span
+                  class="price-original">&#8377;8,999</span><span class="price-discount">22% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Promotional Banner Section -->
+    <section class="promo-banner-section" id="promoBanner" aria-labelledby="promoHeading">
+      <div class="promo-bg-wrap" aria-hidden="true">
+        <img src="assets/images/banners/promo-bg.jpg" alt="" width="1600" height="900" loading="lazy"
+          class="promo-bg-img">
+        <div class="promo-overlay"></div>
+        <div class="nm-bottom-wave nm-bottom-wave--compact" data-nm-wave="promo" aria-hidden="true"></div>
+      </div>
+
+      <div class="section-container promo-container">
+        <div class="promo-content">
+          <p class="promo-eyebrow">ELEVATE YOUR EVERYDAY</p>
+          <h2 class="promo-heading" id="promoHeading">Make Every Shopping Moment Special</h2>
+          <p class="promo-description">
+            Discover more choices, exciting collections and everyday essentials at NOVAMART.
+          </p>
+          <a href="#shopByCategory" class="promo-cta-btn">
+            <span>Explore Collections</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Best Sellers Section -->
+    <section class="home-section home-section--tint bestsellers-section" id="bestSellers"
+      aria-labelledby="bestSellersHeading">
+      <div class="section-container">
+        <header class="section-header">
+          <p class="section-eyebrow">MOST LOVED</p>
+          <h2 class="section-heading" id="bestSellersHeading">Customer Favourites</h2>
+          <p class="section-description">Products shoppers love the most.</p>
+        </header>
+
+        <div class="product-grid product-grid--four" id="bestSellersGrid">
+          <article class="product-card product-card--bestseller" data-product-id="best-1"
+            data-title="Tailored Navy Executive Suit" data-category="Men's Fashion" data-price="11,499"
+            data-original="14,999" data-discount="23% OFF" data-rating="4.9" data-reviews="214" data-badge="Best Seller"
+            data-image="assets/images/categories/mens-fashion.jpg">
+            <div class="product-media">
+              <img src="assets/images/categories/mens-fashion.jpg" alt="Tailored Navy Executive Suit" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--navy">Best Seller</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Tailored Navy Executive Suit to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Tailored Navy Executive Suit"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.9</span><span class="rating-count">(214)</span></div>
+              <h3 class="product-title">Tailored Navy Executive Suit</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;11,499</span><span
+                  class="price-original">&#8377;14,999</span><span class="price-discount">23% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card product-card--bestseller" data-product-id="best-2"
+            data-title="Pro Palette &amp; Brush Beauty Set" data-category="Beauty" data-price="2,899"
+            data-original="3,799" data-discount="24% OFF" data-rating="4.8" data-reviews="196" data-badge="Best Seller"
+            data-image="assets/images/categories/beauty.jpg">
+            <div class="product-media">
+              <img src="assets/images/categories/beauty.jpg" alt="Pro Palette and Brush Beauty Set" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--navy">Best Seller</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Pro Palette and Brush Beauty Set to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Pro Palette and Brush Beauty Set"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.8</span><span class="rating-count">(196)</span></div>
+              <h3 class="product-title">Pro Palette &amp; Brush Beauty Set</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;2,899</span><span
+                  class="price-original">&#8377;3,799</span><span class="price-discount">24% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card product-card--bestseller" data-product-id="best-3"
+            data-title="Flagship Mobile &amp; Audio Bundle" data-category="Mobiles &amp; Accessories" data-price="4,499"
+            data-original="5,999" data-discount="25% OFF" data-rating="4.8" data-reviews="163" data-badge="Best Seller"
+            data-image="assets/images/products/tech-bundle.jpg">
+            <div class="product-media">
+              <img src="assets/images/products/tech-bundle.jpg" alt="Flagship Mobile and Audio Bundle" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--navy">Best Seller</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Flagship Mobile and Audio Bundle to wishlist" aria-pressed="false"><svg
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Flagship Mobile and Audio Bundle"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.8</span><span class="rating-count">(163)</span></div>
+              <h3 class="product-title">Flagship Mobile &amp; Audio Bundle</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;4,499</span><span
+                  class="price-original">&#8377;5,999</span><span class="price-discount">25% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product-card product-card--bestseller" data-product-id="best-4"
+            data-title="Pebbled Leather Satchel Bag" data-category="Bags &amp; Accessories" data-price="3,599"
+            data-original="4,899" data-discount="27% OFF" data-rating="4.9" data-reviews="148" data-badge="Best Seller"
+            data-image="assets/images/categories/bags-accessories.jpg">
+            <div class="product-media">
+              <img src="assets/images/categories/bags-accessories.jpg" alt="Pebbled Leather Satchel Bag" width="800"
+                height="600" loading="lazy" class="product-img">
+              <span class="product-badge product-badge--navy">Best Seller</span>
+              <div class="product-floating-actions">
+                <button type="button" class="product-icon-btn product-wishlist-btn"
+                  aria-label="Add Pebbled Leather Satchel Bag to wishlist" aria-pressed="false"><svg viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg></button>
+                <button type="button" class="product-icon-btn product-quickview-btn"
+                  aria-label="Quick view Pebbled Leather Satchel Bag"><svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg></button>
+              </div>
+            </div>
+            <div class="product-body">
+              <div class="product-rating"><span class="rating-stars"
+                  aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span
+                  class="rating-value">4.9</span><span class="rating-count">(148)</span></div>
+              <h3 class="product-title">Pebbled Leather Satchel Bag</h3>
+              <div class="product-pricing"><span class="price-current">&#8377;3,599</span><span
+                  class="price-original">&#8377;4,899</span><span class="price-discount">27% OFF</span></div>
+              <button type="button" class="product-add-btn">Add to Cart</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Why Shop With NOVAMART Section (Folded Ribbon Infographic) -->
+    <section class="home-section trust-section" id="whyNovamart" aria-labelledby="trustHeading">
+      <div class="section-container">
+        <header class="section-header">
+          <p class="section-eyebrow">THE MARKETPLACE PROMISE</p>
+          <h2 class="section-heading" id="trustHeading">Why Shop With NOVAMART?</h2>
+          <p class="section-description">Built around quality, convenience, and shopper confidence.</p>
+        </header>
+
+        <div class="ribbon-stack" id="trustGrid">
+          <!-- Row 1: Warm Coral -->
+          <article class="ribbon-row ribbon-row--coral">
+            <div class="ribbon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" class="ribbon-icon" aria-hidden="true">
+                <rect x="1" y="3" width="15" height="13" rx="1"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+              </svg>
+              <span class="ribbon-label">FAST DELIVERY</span>
+            </div>
+            <div class="ribbon-bar">
+              <div class="ribbon-body">
+                <h3 class="ribbon-title">Doorstep Speed &amp; Reliability</h3>
+                <p class="ribbon-desc">Careful packaging and dependable doorstep shipping with clear order tracking from
+                  dispatch to delivery.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2: Soft Sand / Tan -->
+          <article class="ribbon-row ribbon-row--sand">
+            <div class="ribbon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" class="ribbon-icon" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+              </svg>
+              <span class="ribbon-label">BEST DEALS</span>
+            </div>
+            <div class="ribbon-bar">
+              <div class="ribbon-body">
+                <h3 class="ribbon-title">Everyday Value &amp; Curated Offers</h3>
+                <p class="ribbon-desc">Seasonal markdowns across fashion, smart electronics, and home essentials with
+                  transparent pricing every day.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 3: Slate / Steel Blue -->
+          <article class="ribbon-row ribbon-row--slate">
+            <div class="ribbon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" class="ribbon-icon" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span class="ribbon-label">TRUSTED QUALITY</span>
+            </div>
+            <div class="ribbon-bar">
+              <div class="ribbon-body">
+                <h3 class="ribbon-title">Vetted Marketplace Standards</h3>
+                <p class="ribbon-desc">Protected checkout flows and curated catalog listings verified for authentic
+                  materials and dependable build.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 4: Deep Teal -->
+          <article class="ribbon-row ribbon-row--teal">
+            <div class="ribbon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" class="ribbon-icon" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span class="ribbon-label">EASY RETURNS</span>
+            </div>
+            <div class="ribbon-bar">
+              <div class="ribbon-body">
+                <h3 class="ribbon-title">Hassle-Free Support &amp; Returns</h3>
+                <p class="ribbon-desc">Straightforward return requests, clear refund policies, and dedicated assistance
+                  whenever you need support.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Newsletter Subscription Section -->
+    <section class="home-section home-section--tint newsletter-section" id="newsletterSection"
+      aria-labelledby="newsletterHeading">
+      <div class="section-container">
+        <div class="newsletter-card" id="newsletterCard">
+          <div class="newsletter-copy">
+            <p class="section-eyebrow">NEWSLETTER</p>
+            <h2 class="section-heading" id="newsletterHeading">Stay Updated with NOVAMART</h2>
+            <p class="section-description">
+              Subscribe to receive updates about new arrivals, special offers and exciting collections.
+            </p>
+          </div>
+
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="newsletter-input-group">
+              <label for="newsletterEmail" class="sr-only">Email address</label>
+              <input type="email" id="newsletterEmail" name="email" class="newsletter-input"
+                placeholder="Enter your email address..." autocomplete="email" required>
+              <button type="submit" class="newsletter-submit-btn">Subscribe</button>
+            </div>
+            <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. Complete Professional Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Column 1: NOVAMART -->
+        <div class="footer-col footer-col--brand">
+          <a href="index.html" class="footer-logo-wrap" aria-label="NOVAMART Home">
+            <img src="assets/images/novamart-logo.png" alt="NOVAMART — All-In-One Online Shopping Marketplace"
+              width="1024" height="390" class="footer-logo-img">
+          </a>
+          <p class="footer-brand-desc">
+            Your all-in-one online shopping marketplace for curated fashion, smart electronics, home essentials, and
+            lifestyle picks.
+          </p>
+          <div class="footer-socials" aria-label="NOVAMART social media links">
+            <a href="#facebook" class="footer-social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="#instagram" class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#twitter" class="footer-social-link" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+              </svg>
+            </a>
+            <a href="#youtube" class="footer-social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                </path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="#whyNovamart" class="footer-link">About Us</a></li>
+            <li><a href="#siteFooter" class="footer-link">Contact Us</a></li>
+            <li><a href="#shopByCategory" class="footer-link">Shop</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Customer Service -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Customer Service</h3>
+          <ul class="footer-links">
+            <li><a href="#help-center" class="footer-link">Help Center</a></li>
+            <li><a href="#shipping-info" class="footer-link">Shipping Information</a></li>
+            <li><a href="#returns-refunds" class="footer-link">Returns &amp; Refunds</a></li>
+            <li><a href="#faqs" class="footer-link">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Policies -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Policies</h3>
+          <ul class="footer-links">
+            <li><a href="#privacy-policy" class="footer-link">Privacy Policy</a></li>
+            <li><a href="#terms-conditions" class="footer-link">Terms &amp; Conditions</a></li>
+            <li><a href="#cancellation-policy" class="footer-link">Cancellation Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 5: Contact -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-contact-list">
+            <li><span class="footer-contact-label">Email:</span> To be provided</li>
+            <li><span class="footer-contact-label">Phone:</span> To be provided</li>
+            <li><span class="footer-contact-label">Address:</span> To be provided</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 NOVAMART. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Product Quick View Modal -->
+  <div class="quickview-backdrop" id="quickViewBackdrop" aria-hidden="true"></div>
+  <div class="quickview-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"
+    aria-hidden="true">
+    <button type="button" class="quickview-close" id="quickViewClose" aria-label="Close quick view">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="quickview-grid">
+      <div class="quickview-media">
+        <img src="" alt="" id="quickViewImg" class="quickview-img">
+      </div>
+      <div class="quickview-details">
+        <span class="quickview-category" id="quickViewCategory"></span>
+        <h3 class="quickview-title" id="quickViewTitle"></h3>
+        <div class="product-rating" id="quickViewRating"></div>
+        <div class="product-pricing quickview-pricing">
+          <span class="price-current" id="quickViewPrice"></span>
+          <span class="price-original" id="quickViewOriginal"></span>
+          <span class="price-discount" id="quickViewDiscount"></span>
+        </div>
+        <div class="quickview-actions">
+          <button type="button" class="product-add-btn quickview-add-btn" id="quickViewAddBtn">Add to Cart</button>
+          <button type="button" class="quickview-wish-btn" id="quickViewWishBtn" aria-pressed="false">Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Action Feedback Toast -->
+  <div class="site-toast" id="siteToast" role="status" aria-live="polite" hidden></div>
+</body>
+
+</html>

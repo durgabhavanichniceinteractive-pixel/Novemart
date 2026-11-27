@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Answers to frequently asked questions about NOVAMART orders, shipping, returns, and policies.">
+  <title>FAQs &amp; Help Center — NOVAMART</title>
+  <link rel="icon" type="image/png" href="assets/images/novamart-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/inner.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/inner-pages.js" defer></script>
+</head>
+<body data-page="faqs">
+  <div id="nmHeaderMount"></div>
+
+  <main class="inner-main">
+    <div id="innerHeroMount"></div>
+
+    <section class="experience-section" id="faqSection" aria-labelledby="faqListHeading">
+      <div class="inner-container">
+        <div class="exp-header">
+          <div>
+            <p class="exp-eyebrow">HELP TOPICS</p>
+            <h2 class="exp-title" id="faqListHeading">Browse Common Questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-tabs" id="faqTabs" role="tablist" aria-label="FAQ Categories">
+          <button type="button" class="faq-tab-btn is-active" data-topic="all">All Topics</button>
+          <button type="button" class="faq-tab-btn" data-topic="orders">Orders</button>
+          <button type="button" class="faq-tab-btn" data-topic="shipping">Shipping</button>
+          <button type="button" class="faq-tab-btn" data-topic="returns">Returns &amp; Refunds</button>
+          <button type="button" class="faq-tab-btn" data-topic="account">Cart &amp; Wishlist</button>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <article class="faq-item js-reveal-block" data-topic="orders">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do I check stock availability before placing an item in my cart?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Every product card and Product Details page shows live availability status (&ldquo;In Stock &amp; Ready&rdquo; or &ldquo;Currently Out of Stock&rdquo;), and unavailable items automatically disable the Add to Cart control.</div>
+            </div>
+          </article>
+
+          <article class="faq-item js-reveal-block" data-topic="shipping">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>When are delivery charges and shipping timelines confirmed?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Delivery rates depend on destination postcode and package weight. You will see exact regional shipping options calculated transparently prior to checkout completion.</div>
+            </div>
+          </article>
+
+          <article class="faq-item js-reveal-block" data-topic="returns">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What conditions apply for returns or exchanges?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Unworn apparel, unused electronics in original sealed packaging, and non-perishable items qualify under our standard return framework detailed on our Shipping &amp; Returns page.</div>
+            </div>
+          </article>
+
+          <article class="faq-item js-reveal-block" data-topic="orders">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can I cancel an order prior to dispatch?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Orders may be requested for cancellation before warehouse dispatch begins. Once carrier handover occurs, our standard post-delivery return guidelines apply cleanly.</div>
+            </div>
+          </article>
+
+          <article class="faq-item js-reveal-block" data-topic="account">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do my Shopping Cart and Wishlist stay saved while I browse categories?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">Yes. Items added to your Shopping Cart or saved to your Wishlist persist seamlessly in your browser across the homepage, category pages, and product detail views.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nmFooterMount"></div>
+</body>
+</html>

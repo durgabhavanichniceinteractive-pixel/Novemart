@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact NOVAMART customer care regarding orders, products, or partnerships.">
+  <title>Contact Us — NOVAMART</title>
+  <link rel="icon" type="image/png" href="assets/images/novamart-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/inner.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/inner-pages.js" defer></script>
+</head>
+<body data-page="contact">
+  <div id="nmHeaderMount"></div>
+
+  <main class="inner-main">
+    <div id="innerHeroMount"></div>
+
+    <section class="experience-section" id="contactFormSection" aria-labelledby="contactHeading">
+      <div class="inner-container">
+        <div class="contact-grid">
+          <aside class="contact-info-card js-reveal-block">
+            <h2 id="contactHeading">Direct Customer Support</h2>
+            <p>Need quick help with sizing, returns, or an upcoming shipment? Review our published contact channels or validate an inquiry note on the right.</p>
+            <ul class="contact-detail-list">
+              <li class="contact-detail-item">
+                <strong>Customer Care Email</strong>
+                <span>To be provided</span>
+              </li>
+              <li class="contact-detail-item">
+                <strong>Support Phone Line</strong>
+                <span>To be provided</span>
+              </li>
+              <li class="contact-detail-item">
+                <strong>Registered Office</strong>
+                <span>To be provided</span>
+              </li>
+            </ul>
+          </aside>
+
+          <div class="contact-form-card js-reveal-block">
+            <h2 style="margin:0 0 18px;font-size:1.35rem;color:var(--nm-navy);">Send Us an Inquiry</h2>
+            <form id="contactPageForm" novalidate>
+              <div class="form-grid-two">
+                <div class="form-field">
+                  <label for="contactName" class="form-label">Full Name</label>
+                  <input type="text" id="contactName" class="form-control" placeholder="Enter your name" required>
+                </div>
+                <div class="form-field">
+                  <label for="contactEmail" class="form-label">Email Address</label>
+                  <input type="email" id="contactEmail" class="form-control" placeholder="name@domain.com" required>
+                </div>
+              </div>
+              <div class="form-grid-two">
+                <div class="form-field">
+                  <label for="contactTopic" class="form-label">Topic</label>
+                  <select id="contactTopic" class="form-control">
+                    <option value="order">Order &amp; Shipping Status</option>
+                    <option value="product">Product Details &amp; Sizing</option>
+                    <option value="returns">Returns &amp; Refunds</option>
+                    <option value="general">General Marketplace Inquiry</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="contactOrderRef" class="form-label">Order Reference (Optional)</label>
+                  <input type="text" id="contactOrderRef" class="form-control" placeholder="e.g. NM-2026-...">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="contactMessage" class="form-label">Message</label>
+                <textarea id="contactMessage" class="form-control" placeholder="How can our team assist you?" required></textarea>
+              </div>
+              <button type="submit" class="nm-btn nm-btn--primary">Send Message</button>
+              <p class="form-feedback" id="contactFormFeedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="nmFooterMount"></div>
+</body>
+</html>
