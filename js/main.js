@@ -601,7 +601,14 @@
       "#terms-conditions": "terms-conditions.html",
       "#cancellation-policy": "shipping-returns.html#cancellations",
       "#wishlist": "wishlist.html",
-      "#account": "about.html"
+      "#account": "about.html",
+      "#orders": "track-order.html",
+      "#track-order": "track-order.html",
+      "#checkout": "checkout.html",
+      "#saved": "wishlist.html",
+      "#profile": "about.html",
+      "#signin": "products.html",
+      "#register": "cart.html"
     };
 
     document.querySelectorAll("a[href^='#']").forEach((link) => {
@@ -621,7 +628,8 @@
     if (cartMenu && !cartMenu.querySelector('a[href="cart.html"]')) {
       const row = document.createElement("div");
       row.className = "popover-cta-row";
-      row.innerHTML = '<a href="cart.html" class="popover-primary-btn">View Cart</a>';
+      row.innerHTML =
+        '<a href="cart.html" class="popover-primary-btn">View Cart</a><a href="checkout.html" class="popover-secondary-btn">Checkout</a>';
       cartMenu.appendChild(row);
     }
 

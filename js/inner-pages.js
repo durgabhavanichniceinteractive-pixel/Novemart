@@ -104,6 +104,32 @@
       heroAlt: "Saved jewellery and fashion favourites",
       breadcrumb: [{ label: "Home", href: "index.html" }, { label: "Wishlist" }]
     },
+    checkout: {
+      eyebrow: "SECURE CHECKOUT",
+      title: "Complete Your Order",
+      description: "Enter your delivery details, choose your preferred payment method, and place your order in seconds.",
+      ctaText: "Back to Cart",
+      ctaHref: "cart.html",
+      heroBg: "assets/images/hero-banner.jpg",
+      heroVisual: "assets/images/categories/bags-accessories.jpg",
+      heroAlt: "NOVAMART secure checkout and curated packaging",
+      breadcrumb: [
+        { label: "Home", href: "index.html" },
+        { label: "Shopping Cart", href: "cart.html" },
+        { label: "Checkout" }
+      ]
+    },
+    "track-order": {
+      eyebrow: "LIVE ORDER TRACKER",
+      title: "Track Your Order",
+      description: "Look up your Order ID to inspect live dispatch milestones, estimated delivery, and shipment details.",
+      ctaText: "Keep Shopping",
+      ctaHref: "products.html",
+      heroBg: "assets/images/categories/bags-accessories.jpg",
+      heroVisual: "assets/images/products/backpack-urban.jpg",
+      heroAlt: "Order dispatch and delivery tracking",
+      breadcrumb: [{ label: "Home", href: "index.html" }, { label: "Track Order" }]
+    },
     product: {
       eyebrow: "PRODUCT SPECIFICATION",
       title: "Crafted Details",
@@ -230,21 +256,21 @@
     const looks =
       slug === "mens-fashion"
         ? [
-            { tag: "Tailored Wool", title: "Navy Executive Suiting", desc: "Half-canvas structure paired with breathable drape.", img: "assets/images/categories/mens-fashion.jpg", id: "best-1" },
-            { tag: "Precision Time", title: "Minimalist Dial Watch", desc: "Matte stainless finish suited for formal & off-duty wear.", img: "assets/images/products/watch-classic.jpg", id: "feat-2" },
-            { tag: "Outerwear", title: "Brushed Overcoat Edit", desc: "Architectural lapels engineered for layered warmth.", img: "assets/images/categories/fashion.jpg", id: "cat-fashion-1" },
-            { tag: "Eyewear", title: "Polarized Browline Frame", desc: "Sculpted acetate and spring hinges for bright commutes.", img: "assets/images/products/sunglasses-aviator.jpg", id: "trend-3" },
-            { tag: "Footwear", title: "Rydale Suede Chelsea", desc: "Hand-treated suede on cushioned stacked soles.", img: "assets/images/inner/story-footwear-boots.jpg", id: "cat-foot-1" }
-          ]
+          { tag: "Tailored Wool", title: "Navy Executive Suiting", desc: "Half-canvas structure paired with breathable drape.", img: "assets/images/categories/mens-fashion.jpg", id: "best-1" },
+          { tag: "Precision Time", title: "Minimalist Dial Watch", desc: "Matte stainless finish suited for formal & off-duty wear.", img: "assets/images/products/watch-classic.jpg", id: "feat-2" },
+          { tag: "Outerwear", title: "Brushed Overcoat Edit", desc: "Architectural lapels engineered for layered warmth.", img: "assets/images/categories/fashion.jpg", id: "cat-fashion-1" },
+          { tag: "Eyewear", title: "Polarized Browline Frame", desc: "Sculpted acetate and spring hinges for bright commutes.", img: "assets/images/products/sunglasses-aviator.jpg", id: "trend-3" },
+          { tag: "Footwear", title: "Rydale Suede Chelsea", desc: "Hand-treated suede on cushioned stacked soles.", img: "assets/images/inner/story-footwear-boots.jpg", id: "cat-foot-1" }
+        ]
         : slug === "womens-fashion"
-        ? [
+          ? [
             { tag: "Evening Edit", title: "Crimson Beadwork Ensemble", desc: "Fluid pleated georgette with tonal evening shimmer.", img: "assets/images/categories/womens-fashion.jpg", id: "arr-4" },
             { tag: "Resort Carry", title: "Artisan Rattan Crossbody", desc: "Hand-woven natural weave with cotton drawstring interior.", img: "assets/images/products/handbag-tote.jpg", id: "feat-3" },
             { tag: "Signature Layer", title: "Cashmere-Touch Overcoat", desc: "Clean neutral tailoring for effortless city styling.", img: "assets/images/banners/promo-bg.jpg", id: "cat-fashion-1" },
             { tag: "Structured Leather", title: "Pebbled Leather Satchel", desc: "Twin brushed brass buckles with divided compartments.", img: "assets/images/categories/bags-accessories.jpg", id: "best-4" },
             { tag: "Statement Fine", title: "Gold Filigree Ring", desc: "18k gold-vermeil open relief sculptural finish.", img: "assets/images/categories/jewellery.jpg", id: "trend-6" }
           ]
-        : [
+          : [
             { tag: "Look 01", title: "Architectural Outerwear", desc: "Structured layers balancing warmth and tailored poise.", img: "assets/images/categories/fashion.jpg", id: "cat-fashion-1" },
             { tag: "Look 02", title: "Executive Menswear", desc: "Sharp navy suiting and tonal woven accessories.", img: "assets/images/categories/mens-fashion.jpg", id: "best-1" },
             { tag: "Look 03", title: "Evening Georgette", desc: "Elevated draped separates with luminous movement.", img: "assets/images/categories/womens-fashion.jpg", id: "arr-4" },
@@ -265,8 +291,8 @@
           <div class="fashion-pin-shell">
             <div class="fashion-runway-track" id="fashionRunwayTrack">
               ${looks
-                .map(
-                  (look) => `
+        .map(
+          (look) => `
                 <article class="runway-look-card">
                   <div class="runway-look-media">
                     <img src="${look.img}" alt="${escapeHtml(look.title)}" loading="lazy">
@@ -278,26 +304,46 @@
                     <a href="product.html?id=${look.id}" class="runway-look-link">View Piece &rarr;</a>
                   </div>
                 </article>`
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
           </div>
-          <div class="runway-dual-band" aria-hidden="true">
-            <div class="runway-strip" id="fashionStripA">
-              <span class="runway-pill">Tailored Silhouettes</span>
-              <span class="runway-pill runway-pill--accent">Natural Fabrics</span>
-              <span class="runway-pill">Contemporary Cuts</span>
-              <span class="runway-pill runway-pill--accent">Seasonal Layering</span>
-              <span class="runway-pill">Artisan Craft</span>
-              <span class="runway-pill runway-pill--accent">Effortless Form</span>
+          <div class="runway-dual-band" aria-label="Curated fashion edits">
+            <div class="runway-strip runway-strip--left" id="fashionStripA">
+              <div class="runway-strip__group">
+                <a href="mens-fashion.html#catalogSection" class="runway-pill">Tailored Silhouettes</a>
+                <a href="womens-fashion.html#catalogSection" class="runway-pill runway-pill--accent">Natural Fabrics</a>
+                <a href="womens-fashion.html#catalogSection" class="runway-pill">Contemporary Cuts</a>
+                <a href="fashion.html#catalogSection" class="runway-pill runway-pill--accent">Seasonal Layering</a>
+                <a href="jewellery.html#catalogSection" class="runway-pill">Artisan Craft</a>
+                <a href="fashion.html#catalogSection" class="runway-pill runway-pill--accent">Effortless Form</a>
+              </div>
+              <div class="runway-strip__group" aria-hidden="true">
+                <a href="mens-fashion.html#catalogSection" class="runway-pill" tabindex="-1">Tailored Silhouettes</a>
+                <a href="womens-fashion.html#catalogSection" class="runway-pill runway-pill--accent" tabindex="-1">Natural Fabrics</a>
+                <a href="womens-fashion.html#catalogSection" class="runway-pill" tabindex="-1">Contemporary Cuts</a>
+                <a href="fashion.html#catalogSection" class="runway-pill runway-pill--accent" tabindex="-1">Seasonal Layering</a>
+                <a href="jewellery.html#catalogSection" class="runway-pill" tabindex="-1">Artisan Craft</a>
+                <a href="fashion.html#catalogSection" class="runway-pill runway-pill--accent" tabindex="-1">Effortless Form</a>
+              </div>
             </div>
-            <div class="runway-strip" id="fashionStripB">
-              <span class="runway-pill runway-pill--accent">Structured Outerwear</span>
-              <span class="runway-pill">Eveningwear Edit</span>
-              <span class="runway-pill runway-pill--accent">Signature Carry</span>
-              <span class="runway-pill">Tonal Styling</span>
-              <span class="runway-pill runway-pill--accent">All-Day Comfort</span>
-              <span class="runway-pill">Modern Wardrobe</span>
+            <div class="runway-strip runway-strip--right" id="fashionStripB">
+              <div class="runway-strip__group">
+                <a href="mens-fashion.html#catalogSection" class="runway-pill runway-pill--accent">Structured Outerwear</a>
+                <a href="womens-fashion.html#catalogSection" class="runway-pill">Eveningwear Edit</a>
+                <a href="bags-accessories.html#catalogSection" class="runway-pill runway-pill--accent">Signature Carry</a>
+                <a href="mens-fashion.html#catalogSection" class="runway-pill">Tonal Styling</a>
+                <a href="footwear.html#catalogSection" class="runway-pill runway-pill--accent">All-Day Comfort</a>
+                <a href="products.html" class="runway-pill">Modern Wardrobe</a>
+              </div>
+              <div class="runway-strip__group" aria-hidden="true">
+                <a href="mens-fashion.html#catalogSection" class="runway-pill runway-pill--accent" tabindex="-1">Structured Outerwear</a>
+                <a href="womens-fashion.html#catalogSection" class="runway-pill" tabindex="-1">Eveningwear Edit</a>
+                <a href="bags-accessories.html#catalogSection" class="runway-pill runway-pill--accent" tabindex="-1">Signature Carry</a>
+                <a href="mens-fashion.html#catalogSection" class="runway-pill" tabindex="-1">Tonal Styling</a>
+                <a href="footwear.html#catalogSection" class="runway-pill runway-pill--accent" tabindex="-1">All-Day Comfort</a>
+                <a href="products.html" class="runway-pill" tabindex="-1">Modern Wardrobe</a>
+              </div>
             </div>
           </div>
         </div>
@@ -327,13 +373,13 @@
             <div class="atelier-stage">
               <div class="atelier-frame" id="atelierFrame">
                 ${pieces
-                  .map(
-                    (p, idx) => `
+        .map(
+          (p, idx) => `
                   <div class="atelier-slide${idx === 0 ? " is-active" : ""}" data-stage-slide="${idx}">
                     <img src="${p.img}" alt="${escapeHtml(p.title)}">
                   </div>`
-                  )
-                  .join("")}
+        )
+        .join("")}
                 <div class="atelier-badge-bar" id="atelierCaption">
                   <strong>${escapeHtml(pieces[0].title)}</strong>
                   <span>${escapeHtml(pieces[0].price)}</span>
@@ -342,15 +388,15 @@
             </div>
             <div class="atelier-steps" id="atelierSteps">
               ${pieces
-                .map(
-                  (p, idx) => `
+        .map(
+          (p, idx) => `
                 <button type="button" class="atelier-step${idx === 0 ? " is-active" : ""}" data-step-index="${idx}" data-title="${escapeHtml(p.title)}" data-price="${escapeHtml(p.price)}">
                   <span class="atelier-step__kicker">${escapeHtml(p.kicker)}</span>
                   <h3>${escapeHtml(p.title)}</h3>
                   <p>${escapeHtml(p.desc)}</p>
                 </button>`
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
           </div>
         </div>
@@ -362,15 +408,15 @@
     const slides =
       slug === "mobiles"
         ? [
-            { num: "01 — Acoustic Mobility", title: "Carbon Pulse Wireless Earbuds", spec: "30H Charge • IPX5 Rated", desc: "Pocket-sized anodized charging dock with low-latency wireless sync.", img: "assets/images/products/earbuds-pro.jpg", id: "trend-2" },
-            { num: "02 — Unified Carry", title: "Flagship Mobile & Audio Bundle", spec: "Mag-Safe Shield • Fast Charge", desc: "Color-matched microfiber shell and true wireless pods ready for daily commutes.", img: "assets/images/products/tech-bundle.jpg", id: "best-3" },
-            { num: "03 — Connected Desk", title: "Omnidesk USB-C Hub & Stand", spec: "100W PD • 4K HDMI Output", desc: "Machined foldable alloy cradle expanding smartphone and tablet workflows.", img: "assets/images/categories/mobiles-accessories.jpg", id: "cat-mob-2" }
-          ]
+          { num: "01 — Acoustic Mobility", title: "Carbon Pulse Wireless Earbuds", spec: "30H Charge • IPX5 Rated", desc: "Pocket-sized anodized charging dock with low-latency wireless sync.", img: "assets/images/products/earbuds-pro.jpg", id: "trend-2" },
+          { num: "02 — Unified Carry", title: "Flagship Mobile & Audio Bundle", spec: "Mag-Safe Shield • Fast Charge", desc: "Color-matched microfiber shell and true wireless pods ready for daily commutes.", img: "assets/images/products/tech-bundle.jpg", id: "best-3" },
+          { num: "03 — Connected Desk", title: "Omnidesk USB-C Hub & Stand", spec: "100W PD • 4K HDMI Output", desc: "Machined foldable alloy cradle expanding smartphone and tablet workflows.", img: "assets/images/categories/mobiles-accessories.jpg", id: "cat-mob-2" }
+        ]
         : [
-            { num: "01 — Studio Acoustics", title: "Studio ANC Wireless Headphones", spec: "38H Battery • Adaptive ANC", desc: "Memory-foam acoustic isolation paired with balanced custom 40mm drivers.", img: "assets/images/products/headphones-anc.jpg", id: "feat-1" },
-            { num: "02 — Creator Imaging", title: "Mirrorless 4K Creator Camera", spec: "4K 60fps • 5-Axis IBIS", desc: "Full-frame optical precision and eye-tracking autofocus inside a magnesium body.", img: "assets/images/products/camera-mirrorless.jpg", id: "feat-4" },
-            { num: "03 — Tactile Workspace", title: "RGB Tactile Mechanical Keyboard", spec: "Hot-Swappable • Gasket Mount", desc: "Doubleshot PBT keycaps and tri-mode wireless speed built for deep focus.", img: "assets/images/products/keyboard-mech.jpg", id: "arr-1" }
-          ];
+          { num: "01 — Studio Acoustics", title: "Studio ANC Wireless Headphones", spec: "38H Battery • Adaptive ANC", desc: "Memory-foam acoustic isolation paired with balanced custom 40mm drivers.", img: "assets/images/products/headphones-anc.jpg", id: "feat-1" },
+          { num: "02 — Creator Imaging", title: "Mirrorless 4K Creator Camera", spec: "4K 60fps • 5-Axis IBIS", desc: "Full-frame optical precision and eye-tracking autofocus inside a magnesium body.", img: "assets/images/products/camera-mirrorless.jpg", id: "feat-4" },
+          { num: "03 — Tactile Workspace", title: "RGB Tactile Mechanical Keyboard", spec: "Hot-Swappable • Gasket Mount", desc: "Doubleshot PBT keycaps and tri-mode wireless speed built for deep focus.", img: "assets/images/products/keyboard-mech.jpg", id: "arr-1" }
+        ];
 
     return `
       <section class="experience-section experience-section--tint" id="experienceSection" aria-labelledby="expHeading">
@@ -385,26 +431,26 @@
           <div class="tech-story-grid">
             <div class="tech-story-chapters" id="techChapters">
               ${slides
-                .map(
-                  (s, idx) => `
+        .map(
+          (s, idx) => `
                 <button type="button" class="tech-chapter${idx === 0 ? " is-active" : ""}" data-step-index="${idx}" data-title="${escapeHtml(s.title)}" data-spec="${escapeHtml(s.spec)}">
                   <span class="tech-chapter__num">${escapeHtml(s.num)}</span>
                   <h3>${escapeHtml(s.title)}</h3>
                   <p>${escapeHtml(s.desc)}</p>
                 </button>`
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
             <div class="tech-story-stage">
               <div class="tech-stage-frame" id="techStageFrame">
                 ${slides
-                  .map(
-                    (s, idx) => `
+        .map(
+          (s, idx) => `
                   <div class="tech-stage-slide${idx === 0 ? " is-active" : ""}" data-stage-slide="${idx}">
                     <img src="${s.img}" alt="${escapeHtml(s.title)}">
                   </div>`
-                  )
-                  .join("")}
+        )
+        .join("")}
                 <div class="tech-stage-spec-bar" id="techCaption">
                   <div>
                     <strong>${escapeHtml(slides[0].title)}</strong>
@@ -513,19 +559,19 @@
     const items =
       slug === "bags-accessories"
         ? [
-            { title: "Structured Satchel Silhouette", desc: "Dual brass clasps and triple interior pockets.", img: "assets/images/categories/bags-accessories.jpg", id: "best-4" },
-            { title: "Weatherproof Waxed Canvas", desc: "Suspended 16-inch laptop protection built for travel.", img: "assets/images/products/backpack-urban.jpg", id: "trend-4" },
-            { title: "Hand-Braided Natural Rattan", desc: "Lightwoven crossbody weave for sunlit outings.", img: "assets/images/products/handbag-tote.jpg", id: "feat-3" },
-            { title: "Polarized Browline Eyewear", desc: "Anti-glare lenses and structured acetate polish.", img: "assets/images/products/sunglasses-aviator.jpg", id: "trend-3" }
-          ]
+          { title: "Structured Satchel Silhouette", desc: "Dual brass clasps and triple interior pockets.", img: "assets/images/categories/bags-accessories.jpg", id: "best-4" },
+          { title: "Weatherproof Waxed Canvas", desc: "Suspended 16-inch laptop protection built for travel.", img: "assets/images/products/backpack-urban.jpg", id: "trend-4" },
+          { title: "Hand-Braided Natural Rattan", desc: "Lightwoven crossbody weave for sunlit outings.", img: "assets/images/products/handbag-tote.jpg", id: "feat-3" },
+          { title: "Polarized Browline Eyewear", desc: "Anti-glare lenses and structured acetate polish.", img: "assets/images/products/sunglasses-aviator.jpg", id: "trend-3" }
+        ]
         : slug === "sports-fitness"
-        ? [
+          ? [
             { title: "Home Conditioning Gear", desc: "Balanced dumbbells and grip mats for daily training.", img: "assets/images/categories/sports-fitness.jpg", id: "cat-sport-1" },
             { title: "Responsive Court Traction", desc: "Stitched leather uppers with cushioned EVA midsoles.", img: "assets/images/products/sneakers-sport.jpg", id: "trend-1" },
             { title: "Sweat-Ready Wireless Pods", desc: "IPX5 audio engineered to stay secure mid-stride.", img: "assets/images/products/earbuds-pro.jpg", id: "trend-2" },
             { title: "Daypack Utility", desc: "Ventilated shoulder harness from studio to trail.", img: "assets/images/products/backpack-urban.jpg", id: "trend-4" }
           ]
-        : [
+          : [
             { title: "Chelsea Suede Multiple Shades", desc: "Black, tan, espresso, and navy hand-brushed profiles.", img: "assets/images/inner/story-footwear-boots.jpg", id: "cat-foot-1" },
             { title: "Lateral & Heel Stride", desc: "Full-grain high-top support with reinforced ankle cushioning.", img: "assets/images/products/sneakers-sport.jpg", id: "trend-1" },
             { title: "Lightweight Running Form", desc: "Breathable knit uppers over shock-dispersing soles.", img: "assets/images/categories/footwear.jpg", id: "cat-foot-1" },
@@ -545,8 +591,8 @@
           <div class="fashion-pin-shell">
             <div class="kinetic-track" id="kineticTrack">
               ${items
-                .map(
-                  (it) => `
+        .map(
+          (it) => `
                 <article class="kinetic-card">
                   <img src="${it.img}" alt="${escapeHtml(it.title)}" loading="lazy">
                   <div class="kinetic-card__body">
@@ -555,8 +601,8 @@
                     <a href="product.html?id=${it.id}" class="runway-look-link" style="margin-top:8px;">Inspect Product &rarr;</a>
                   </div>
                 </article>`
-                )
-                .join("")}
+        )
+        .join("")}
             </div>
           </div>
         </div>
@@ -568,15 +614,15 @@
     const isToys = slug === "toys-baby";
     const cards = isToys
       ? [
-          { cls: "mosaic-tile--wide", title: "Montessori Wooden Storytelling Blocks", desc: "Sustainably harvested beechwood smoothed cleanly with organic water paints.", img: "assets/images/inner/prod-wooden-toys.jpg" },
-          { cls: "mosaic-tile--narrow", title: "Calm Tactile Nursery Essentials", desc: "Soft neutral tones and safe heirloom finishes for curious early play.", img: "assets/images/categories/toys-baby.jpg" }
-        ]
+        { cls: "mosaic-tile--wide", title: "Montessori Wooden Storytelling Blocks", desc: "Sustainably harvested beechwood smoothed cleanly with organic water paints.", img: "assets/images/inner/prod-wooden-toys.jpg" },
+        { cls: "mosaic-tile--narrow", title: "Calm Tactile Nursery Essentials", desc: "Soft neutral tones and safe heirloom finishes for curious early play.", img: "assets/images/categories/toys-baby.jpg" }
+      ]
       : slug === "grocery"
-      ? [
+        ? [
           { cls: "mosaic-tile--wide", title: "Fresh Market Harvest Provisions", desc: "Wholesome seasonal essentials delivered with careful temperature protection.", img: "assets/images/categories/grocery.jpg" },
           { cls: "mosaic-tile--narrow", title: "Roastery & Morning Counter", desc: "Specialty roasted blends and precision countertop brewing tools.", img: "assets/images/products/coffee-setup.jpg" }
         ]
-      : [
+        : [
           { cls: "mosaic-tile--half", title: "Curated Fashion & Carry", desc: "Explore seasonal apparel, leather bags, and footwear silhouettes.", img: "assets/images/banners/promo-bg.jpg" },
           { cls: "mosaic-tile--half", title: "Precision Tech & Audio", desc: "Wireless ANC headphones, creator cameras, and desk electronics.", img: "assets/images/banners/deals-bg.jpg" }
         ];
@@ -593,8 +639,8 @@
           </div>
           <div class="mosaic-grid">
             ${cards
-              .map(
-                (c) => `
+        .map(
+          (c) => `
               <article class="mosaic-tile ${c.cls} js-mosaic-item">
                 <img src="${c.img}" alt="${escapeHtml(c.title)}" loading="lazy">
                 <div class="mosaic-tile__caption">
@@ -602,8 +648,8 @@
                   <p>${escapeHtml(c.desc)}</p>
                 </div>
               </article>`
-              )
-              .join("")}
+        )
+        .join("")}
           </div>
         </div>
       </section>
@@ -638,7 +684,7 @@
     const bindStepStage = (stepsSelector, stageSlidesSelector, updateCaption) => {
       const steps = Array.from(document.querySelectorAll(stepsSelector));
       const slides = Array.from(document.querySelectorAll(stageSlidesSelector));
-      if (!steps.length || !slides.length) return () => {};
+      if (!steps.length || !slides.length) return () => { };
 
       const setActive = (idx) => {
         const clamped = Math.max(0, Math.min(slides.length - 1, idx));
@@ -696,20 +742,6 @@
               scrub: 0.75,
               invalidateOnRefresh: true
             }
-          });
-        }
-        const stripA = document.getElementById("fashionStripA");
-        const stripB = document.getElementById("fashionStripB");
-        if (stripA && stripB) {
-          gsap.to(stripA, {
-            xPercent: -10,
-            ease: "none",
-            scrollTrigger: { trigger: "#experienceSection", start: "top bottom", end: "bottom top", scrub: true }
-          });
-          gsap.to(stripB, {
-            xPercent: 10,
-            ease: "none",
-            scrollTrigger: { trigger: "#experienceSection", start: "top bottom", end: "bottom top", scrub: true }
           });
         }
       } else if (slug === "jewellery") {
@@ -831,8 +863,8 @@
       p.badgeStyle === "orange"
         ? "product-badge--orange"
         : p.badgeStyle === "royal"
-        ? "product-badge--royal"
-        : "product-badge--navy";
+          ? "product-badge--royal"
+          : "product-badge--navy";
 
     return `
       <article class="product-card"
@@ -925,15 +957,15 @@
         <p class="filter-group__title">Category</p>
         <div class="filter-check-list" id="filterCategories">
           ${allCategoryKeys
-            .slice(0, 8)
-            .map(
-              (k) => `
+          .slice(0, 8)
+          .map(
+            (k) => `
             <label class="filter-check">
               <input type="checkbox" value="${k}">
               <span>${escapeHtml(Store.CATEGORY_PAGES[k].title)}</span>
             </label>`
-            )
-            .join("")}
+          )
+          .join("")}
         </div>
       </div>`
         : "";
@@ -968,14 +1000,14 @@
                 <p class="filter-group__title">Brand / Edit</p>
                 <div class="filter-check-list" id="filterBrands">
                   ${uniqueBrands
-                    .map(
-                      (brand) => `
+        .map(
+          (brand) => `
                     <label class="filter-check">
                       <input type="checkbox" value="${escapeHtml(brand)}">
                       <span>${escapeHtml(brand)}</span>
                     </label>`
-                    )
-                    .join("")}
+        )
+        .join("")}
                 </div>
               </div>
 
@@ -1219,13 +1251,13 @@
               </div>
               <div class="pdp-thumbs" id="pdpThumbs">
                 ${gallery
-                  .map(
-                    (img, i) => `
+        .map(
+          (img, i) => `
                   <button type="button" class="pdp-thumb-btn${i === 0 ? " is-active" : ""}" data-img="${img}" aria-label="View angle ${i + 1}">
                     <img src="${img}" alt="${escapeHtml(product.title)} view ${i + 1}">
                   </button>`
-                  )
-                  .join("")}
+        )
+        .join("")}
               </div>
             </div>
 
@@ -1247,11 +1279,11 @@
               <span class="pdp-block-label">${escapeHtml(product.variantLabel || "Option")}: <strong id="selectedVariantLabel">${escapeHtml(selectedVariant)}</strong></span>
               <div class="pdp-variants" id="pdpVariants">
                 ${variants
-                  .map(
-                    (v, i) => `
+        .map(
+          (v, i) => `
                   <button type="button" class="pdp-variant-chip${i === 0 ? " is-active" : ""}" data-variant="${escapeHtml(v)}">${escapeHtml(v)}</button>`
-                  )
-                  .join("")}
+        )
+        .join("")}
               </div>
 
               <span class="pdp-block-label">Quantity</span>
@@ -1375,7 +1407,7 @@
         return;
       }
 
-      const subtotal = items.reduce((sum, item) => sum + (Number(item.priceNum) || 0) * (Number(item.qty) || 1), 0);
+      const pricing = Store.calculateOrderPricing(items);
       const totalItems = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
 
       mount.innerHTML = `
@@ -1384,8 +1416,8 @@
             <div class="cart-layout">
               <div class="cart-items-list">
                 ${items
-                  .map(
-                    (item) => `
+          .map(
+            (item) => `
                   <article class="cart-row" data-id="${escapeHtml(item.id)}" data-variant="${escapeHtml(item.variant || "")}">
                     <img src="${item.image}" alt="${escapeHtml(item.title)}" class="cart-row__img">
                     <div>
@@ -1404,23 +1436,30 @@
                     </div>
                     <div class="cart-row__price">&#8377;${Store.formatINR((Number(item.priceNum) || 0) * (Number(item.qty) || 1))}</div>
                   </article>`
-                  )
-                  .join("")}
+          )
+          .join("")}
               </div>
 
               <aside class="cart-summary-card" aria-label="Order summary">
                 <h2>Order Summary (${totalItems} ${totalItems === 1 ? "item" : "items"})</h2>
                 <div class="summary-line">
                   <span>Items Subtotal</span>
-                  <strong>&#8377;${Store.formatINR(subtotal)}</strong>
+                  <strong>&#8377;${Store.formatINR(pricing.subtotal)}</strong>
                 </div>
                 <div class="summary-line">
                   <span>Delivery Charges</span>
-                  <span>Calculated at checkout</span>
+                  <span>${pricing.shipping === 0 ? '<strong class="summary-free">FREE</strong>' : `&#8377;${Store.formatINR(pricing.shipping)}`}</span>
                 </div>
+                ${pricing.discount > 0
+          ? `<div class="summary-line summary-line--offer">
+                        <span>Marketplace Offer (5% Off)</span>
+                        <strong>-&#8377;${Store.formatINR(pricing.discount)}</strong>
+                      </div>`
+          : ""
+        }
                 <div class="summary-line summary-line--total">
                   <span>Estimated Total</span>
-                  <span>&#8377;${Store.formatINR(subtotal)}</span>
+                  <span>&#8377;${Store.formatINR(pricing.total)}</span>
                 </div>
                 <button type="button" class="checkout-btn" id="checkoutProceedBtn">Proceed to Checkout</button>
                 <p class="form-feedback" id="checkoutStatusMsg" role="status" aria-live="polite"></p>
@@ -1453,11 +1492,7 @@
         })
       );
       document.getElementById("checkoutProceedBtn")?.addEventListener("click", () => {
-        const msg = document.getElementById("checkoutStatusMsg");
-        if (msg) {
-          msg.className = "form-feedback is-success";
-          msg.textContent = "Your cart is ready for payment integration when checkout endpoints are configured.";
-        }
+        window.location.href = "checkout.html";
       });
       decoratePostHeroSection();
     };
@@ -1493,8 +1528,8 @@
           <div class="inner-container">
             <div class="product-grid product-grid--four">
               ${items
-                .map(
-                  (item) => `
+          .map(
+            (item) => `
                 <article class="product-card" data-id="${escapeHtml(item.id)}">
                   <div class="product-media">
                     <a href="product.html?id=${item.id}">
@@ -1518,8 +1553,8 @@
                     </div>
                   </div>
                 </article>`
-                )
-                .join("")}
+          )
+          .join("")}
             </div>
           </div>
         </section>
@@ -1682,6 +1717,623 @@
   }
 
   /* ==========================================================================
+     Checkout, Thank You Confirmation & Interactive Order Tracking
+     ========================================================================== */
+
+  function renderThankYouView(mount, order) {
+    if (!mount || !order) return;
+    const totalItems = order.items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+    const placedDate = new Date(order.createdAt).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    const heroTitle = document.querySelector(".inner-hero__title");
+    const heroEyebrow = document.querySelector(".inner-hero__eyebrow");
+    const heroDesc = document.querySelector(".inner-hero__desc");
+    if (heroEyebrow) heroEyebrow.textContent = "ORDER CONFIRMED";
+    if (heroTitle) heroTitle.textContent = "Thank You for Shopping with NOVAMART";
+    if (heroDesc) {
+      heroDesc.textContent = `Your order ${order.orderId} is confirmed and queued for dispatch.`;
+    }
+
+    mount.innerHTML = `
+      <section class="commerce-page-section thankyou-section">
+        <div class="inner-container">
+          <div class="thankyou-card" role="region" aria-label="Order Confirmation">
+            <div class="thankyou-card__banner">
+              <div class="thankyou-crest" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <span class="thankyou-eyebrow">Order Confirmed &bull; ${escapeHtml(placedDate)}</span>
+              <h2 class="thankyou-title">Thank You, ${escapeHtml(order.customer.fullName)}!</h2>
+              <p class="thankyou-subtitle">
+                We have received your order and sent a confirmation summary to
+                <strong>${escapeHtml(order.customer.email)}</strong>.
+              </p>
+
+              <div class="thankyou-order-pill">
+                <span class="thankyou-order-pill__label">Order ID</span>
+                <strong class="thankyou-order-pill__id" id="confirmedOrderId">${escapeHtml(order.orderId)}</strong>
+                <button type="button" class="thankyou-copy-btn" id="copyOrderIdBtn">Copy ID</button>
+              </div>
+            </div>
+
+            <div class="thankyou-card__body">
+              <div class="thankyou-grid">
+                <div class="thankyou-panel">
+                  <h3>Delivery &amp; Customer Details</h3>
+                  <dl class="thankyou-dl">
+                    <div>
+                      <dt>Recipient</dt>
+                      <dd>${escapeHtml(order.customer.fullName)}</dd>
+                    </div>
+                    <div>
+                      <dt>Phone</dt>
+                      <dd>${escapeHtml(order.customer.phone)}</dd>
+                    </div>
+                    <div>
+                      <dt>Shipping Address</dt>
+                      <dd>
+                        ${escapeHtml(order.customer.address)},<br>
+                        ${escapeHtml(order.customer.city)}, ${escapeHtml(order.customer.state)} &mdash; ${escapeHtml(order.customer.pinCode)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Payment Method</dt>
+                      <dd>${escapeHtml(order.paymentMethod)}</dd>
+                    </div>
+                    <div>
+                      <dt>Estimated Delivery</dt>
+                      <dd class="thankyou-eta">${escapeHtml(order.estimatedDelivery)}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="thankyou-panel">
+                  <h3>Order Summary (${totalItems} ${totalItems === 1 ? "item" : "items"})</h3>
+                  <div class="thankyou-items">
+                    ${order.items
+        .map(
+          (item) => `
+                      <div class="thankyou-item">
+                        <img src="${item.image}" alt="${escapeHtml(item.title)}" class="thankyou-item__img">
+                        <div class="thankyou-item__info">
+                          <p class="thankyou-item__title">${escapeHtml(item.title)}</p>
+                          <span class="thankyou-item__meta">Qty: ${item.qty}${item.variant ? ` &bull; ${escapeHtml(item.variant)}` : ""}</span>
+                        </div>
+                        <span class="thankyou-item__price">&#8377;${Store.formatINR((Number(item.priceNum) || 0) * (Number(item.qty) || 1))}</span>
+                      </div>`
+        )
+        .join("")}
+                  </div>
+                  <div class="thankyou-totals">
+                    <div class="summary-line">
+                      <span>Items Subtotal</span>
+                      <strong>&#8377;${Store.formatINR(order.pricing.subtotal)}</strong>
+                    </div>
+                    <div class="summary-line">
+                      <span>Delivery Charges</span>
+                      <span>${order.pricing.shipping === 0 ? '<strong class="summary-free">FREE</strong>' : `&#8377;${Store.formatINR(order.pricing.shipping)}`}</span>
+                    </div>
+                    ${order.pricing.discount > 0
+        ? `<div class="summary-line summary-line--offer">
+                            <span>Marketplace Offer (5% Off)</span>
+                            <strong>-&#8377;${Store.formatINR(order.pricing.discount)}</strong>
+                          </div>`
+        : ""
+      }
+                    <div class="summary-line summary-line--total">
+                      <span>Total Paid / Payable</span>
+                      <span>&#8377;${Store.formatINR(order.pricing.total)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="thankyou-actions">
+                <a href="track-order.html?orderId=${encodeURIComponent(order.orderId)}" class="thankyou-btn thankyou-btn--track">
+                  Track Order
+                </a>
+                <button type="button" class="thankyou-btn thankyou-btn--shop" id="thankYouKeepShoppingBtn">
+                  Keep Shopping
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    document.getElementById("copyOrderIdBtn")?.addEventListener("click", () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(order.orderId).catch(() => { });
+      }
+      window.NovaMartUI?.showToast(`Copied Order ID ${order.orderId}`);
+    });
+
+    document.getElementById("thankYouKeepShoppingBtn")?.addEventListener("click", () => {
+      Store.clearCart();
+      window.NovaMartHeader?.syncFromStorage?.();
+      window.location.href = "products.html";
+    });
+
+    decoratePostHeroSection();
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }
+
+  function initCheckoutPage() {
+    const mount = document.getElementById("checkoutPageMount");
+    if (!mount) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const confirmedId = params.get("confirmed");
+    if (confirmedId) {
+      const existingOrder = Store.findOrderById(confirmedId);
+      if (existingOrder) {
+        renderThankYouView(mount, existingOrder);
+        return;
+      }
+    }
+
+    const items = Store.getCart();
+    if (items.length === 0) {
+      mount.innerHTML = `
+        <section class="commerce-page-section">
+          <div class="inner-container">
+            <div class="empty-state-box">
+              <h2>Your cart is empty</h2>
+              <p>Add products to your shopping cart before proceeding to checkout, or track an existing order.</p>
+              <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+                <a href="products.html" class="inner-hero__cta">Explore All Products</a>
+                <a href="track-order.html" class="inner-hero__secondary-cta">Track an Order</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+      decoratePostHeroSection();
+      return;
+    }
+
+    const pricing = Store.calculateOrderPricing(items);
+    const totalItems = items.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+
+    mount.innerHTML = `
+      <section class="commerce-page-section">
+        <div class="inner-container">
+          <div class="checkout-layout">
+            <form class="checkout-form-card" id="checkoutForm" novalidate>
+              <div class="checkout-step-header">
+                <span class="checkout-step-badge">1</span>
+                <div>
+                  <h2>Contact &amp; Delivery Details</h2>
+                  <p>Enter your shipping information and choose a payment method below.</p>
+                </div>
+              </div>
+
+              <div class="form-grid-two">
+                <div class="form-field">
+                  <label class="form-label" for="coFullName">Full name *</label>
+                  <input class="form-control" type="text" id="coFullName" name="fullName" autocomplete="name" placeholder="e.g., Priya Nair" required>
+                  <span class="field-error" id="errFullName"></span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="coEmail">Email address *</label>
+                  <input class="form-control" type="email" id="coEmail" name="email" autocomplete="email" placeholder="priya@example.com" required>
+                  <span class="field-error" id="errEmail"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="coPhone">Phone number *</label>
+                  <input class="form-control" type="tel" id="coPhone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required>
+                  <span class="field-error" id="errPhone"></span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="coAddress">Street address / landmark *</label>
+                  <input class="form-control" type="text" id="coAddress" name="address" autocomplete="street-address" placeholder="Flat 304, Emerald Residency, MG Road" required>
+                  <span class="field-error" id="errAddress"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="coCity">City *</label>
+                  <input class="form-control" type="text" id="coCity" name="city" autocomplete="address-level2" placeholder="e.g., Bengaluru" required>
+                  <span class="field-error" id="errCity"></span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="coState">State *</label>
+                  <input class="form-control" type="text" id="coState" name="state" autocomplete="address-level1" placeholder="e.g., Karnataka" required>
+                  <span class="field-error" id="errState"></span>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="coPin">PIN code *</label>
+                  <input class="form-control" type="text" id="coPin" name="pinCode" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="e.g., 560001" required>
+                  <span class="field-error" id="errPin"></span>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="coPaymentMethod">Payment method *</label>
+                  <select class="form-control checkout-select" id="coPaymentMethod" name="paymentMethod" required>
+                    <option value="">Choose a payment method</option>
+                    <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                    <option value="Credit / Debit Card">Credit / Debit Card</option>
+                    <option value="Cash on Delivery">Cash on Delivery (COD)</option>
+                  </select>
+                  <span class="field-error" id="errPaymentMethod"></span>
+                </div>
+              </div>
+
+              <div class="payment-subpanel" id="paymentPanelUpi" hidden>
+                <div class="form-field" style="margin-bottom:0;">
+                  <label class="form-label" for="coUpiId">UPI ID *</label>
+                  <input class="form-control" type="text" id="coUpiId" placeholder="yourname@okaxis">
+                  <span class="field-error" id="errUpiId"></span>
+                </div>
+              </div>
+
+              <div class="payment-subpanel" id="paymentPanelCard" hidden>
+                <div class="form-field">
+                  <label class="form-label" for="coCardNumber">Card number *</label>
+                  <input class="form-control" type="text" id="coCardNumber" inputmode="numeric" maxlength="19" placeholder="4532 1234 5678 9012">
+                  <span class="field-error" id="errCardNumber"></span>
+                </div>
+                <div class="form-grid-two">
+                  <div class="form-field" style="margin-bottom:0;">
+                    <label class="form-label" for="coCardExpiry">Expiry (MM/YY) *</label>
+                    <input class="form-control" type="text" id="coCardExpiry" inputmode="numeric" maxlength="5" placeholder="08/29">
+                    <span class="field-error" id="errCardExpiry"></span>
+                  </div>
+                  <div class="form-field" style="margin-bottom:0;">
+                    <label class="form-label" for="coCardCvv">CVV *</label>
+                    <input class="form-control" type="password" id="coCardCvv" inputmode="numeric" maxlength="4" placeholder="123">
+                    <span class="field-error" id="errCardCvv"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="payment-subpanel payment-subpanel--note" id="paymentPanelCod" hidden>
+                <p>No advance payment required. Pay via cash or doorstep UPI QR upon delivery.</p>
+              </div>
+
+              <div class="checkout-submit-row">
+                <button type="submit" class="checkout-btn checkout-btn--pill" id="placeOrderBtn">
+                  Place Order &bull; &#8377;${Store.formatINR(pricing.total)}
+                </button>
+                <p class="checkout-demo-note">Instant order confirmation &mdash; no real payment is charged in this preview.</p>
+              </div>
+              <p class="form-feedback" id="checkoutFormFeedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <aside class="cart-summary-card checkout-summary-card" aria-label="Checkout order summary">
+              <h2>Order Summary (${totalItems} ${totalItems === 1 ? "item" : "items"})</h2>
+              <div class="checkout-summary-items">
+                ${items
+        .map(
+          (item) => `
+                  <div class="checkout-mini-item">
+                    <img src="${item.image}" alt="${escapeHtml(item.title)}" class="checkout-mini-item__img">
+                    <div class="checkout-mini-item__info">
+                      <p class="checkout-mini-item__title">${escapeHtml(item.title)}</p>
+                      <span class="checkout-mini-item__meta">Qty ${item.qty}${item.variant ? ` &bull; ${escapeHtml(item.variant)}` : ""}</span>
+                    </div>
+                    <strong class="checkout-mini-item__price">&#8377;${Store.formatINR((Number(item.priceNum) || 0) * (Number(item.qty) || 1))}</strong>
+                  </div>`
+        )
+        .join("")}
+              </div>
+
+              <div class="summary-line">
+                <span>Items Subtotal</span>
+                <strong>&#8377;${Store.formatINR(pricing.subtotal)}</strong>
+              </div>
+              <div class="summary-line">
+                <span>Delivery Charges</span>
+                <span>${pricing.shipping === 0 ? '<strong class="summary-free">FREE</strong>' : `&#8377;${Store.formatINR(pricing.shipping)}`}</span>
+              </div>
+              ${pricing.discount > 0
+        ? `<div class="summary-line summary-line--offer">
+                      <span>Marketplace Offer (5% Off)</span>
+                      <strong>-&#8377;${Store.formatINR(pricing.discount)}</strong>
+                    </div>`
+        : `<div class="summary-offer-hint">Free delivery on orders above &#8377;999 &bull; 5% extra off above &#8377;5,000</div>`
+      }
+              <div class="summary-line summary-line--total">
+                <span>Final Total</span>
+                <span>&#8377;${Store.formatINR(pricing.total)}</span>
+              </div>
+              <a href="cart.html" class="checkout-edit-cart-link">Edit Cart Items</a>
+            </aside>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const form = document.getElementById("checkoutForm");
+    const paymentSelect = document.getElementById("coPaymentMethod");
+    const panelUpi = document.getElementById("paymentPanelUpi");
+    const panelCard = document.getElementById("paymentPanelCard");
+    const panelCod = document.getElementById("paymentPanelCod");
+
+    const syncPaymentPanels = () => {
+      const selected = paymentSelect ? paymentSelect.value : "";
+      if (panelUpi) panelUpi.hidden = selected !== "UPI";
+      if (panelCard) panelCard.hidden = selected !== "Credit / Debit Card";
+      if (panelCod) panelCod.hidden = selected !== "Cash on Delivery";
+    };
+
+    paymentSelect?.addEventListener("change", () => {
+      syncPaymentPanels();
+      setFieldError("coPaymentMethod", "errPaymentMethod", "");
+    });
+
+    // Format card number & expiry cleanly
+    const cardNumInput = document.getElementById("coCardNumber");
+    cardNumInput?.addEventListener("input", () => {
+      const digits = cardNumInput.value.replace(/\D/g, "").slice(0, 16);
+      cardNumInput.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    });
+    const cardExpInput = document.getElementById("coCardExpiry");
+    cardExpInput?.addEventListener("input", () => {
+      const digits = cardExpInput.value.replace(/\D/g, "").slice(0, 4);
+      cardExpInput.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    });
+
+    const setFieldError = (inputId, errId, message) => {
+      const input = document.getElementById(inputId);
+      const err = document.getElementById(errId);
+      if (input) input.classList.toggle("is-invalid", Boolean(message));
+      if (err) err.textContent = message || "";
+      return !message;
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("coFullName").value.trim();
+      const email = document.getElementById("coEmail").value.trim();
+      const phoneRaw = document.getElementById("coPhone").value.trim();
+      const phoneDigits = phoneRaw.replace(/\D/g, "");
+      const pinCode = document.getElementById("coPin").value.trim();
+      const address = document.getElementById("coAddress").value.trim();
+      const city = document.getElementById("coCity").value.trim();
+      const state = document.getElementById("coState").value.trim();
+      const paymentMethod = paymentSelect ? paymentSelect.value : "";
+
+      let valid = true;
+      valid = setFieldError("coFullName", "errFullName", fullName.length >= 2 ? "" : "Please enter your full name.") && valid;
+      valid = setFieldError("coEmail", "errEmail", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address.") && valid;
+      valid = setFieldError("coPhone", "errPhone", phoneDigits.length >= 10 && phoneDigits.length <= 13 ? "" : "Enter a valid 10-digit mobile number.") && valid;
+      valid = setFieldError("coPin", "errPin", /^\d{6}$/.test(pinCode) ? "" : "Enter a valid 6-digit PIN code.") && valid;
+      valid = setFieldError("coAddress", "errAddress", address.length >= 6 ? "" : "Please enter your street address & landmark.") && valid;
+      valid = setFieldError("coCity", "errCity", city.length >= 2 ? "" : "Please enter your city.") && valid;
+      valid = setFieldError("coState", "errState", state.length >= 2 ? "" : "Please enter your state.") && valid;
+      valid = setFieldError("coPaymentMethod", "errPaymentMethod", paymentMethod ? "" : "Please choose a payment method.") && valid;
+
+      if (paymentMethod === "UPI") {
+        const upiId = document.getElementById("coUpiId").value.trim();
+        valid = setFieldError("coUpiId", "errUpiId", /^[\w.-]+@[\w.-]+$/.test(upiId) ? "" : "Enter a valid UPI ID (e.g., name@okaxis).") && valid;
+      } else if (paymentMethod === "Credit / Debit Card") {
+        const cardDigits = document.getElementById("coCardNumber").value.replace(/\s+/g, "");
+        const cardExpiry = document.getElementById("coCardExpiry").value.trim();
+        const cardCvv = document.getElementById("coCardCvv").value.trim();
+        valid = setFieldError("coCardNumber", "errCardNumber", /^\d{16}$/.test(cardDigits) ? "" : "Enter a valid 16-digit card number.") && valid;
+        valid = setFieldError("coCardExpiry", "errCardExpiry", /^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExpiry) ? "" : "Use MM/YY format.") && valid;
+        valid = setFieldError("coCardCvv", "errCardCvv", /^\d{3,4}$/.test(cardCvv) ? "" : "Enter a valid 3 or 4 digit CVV.") && valid;
+      }
+
+      const feedback = document.getElementById("checkoutFormFeedback");
+      if (!valid) {
+        if (feedback) {
+          feedback.className = "form-feedback is-error";
+          feedback.textContent = "Please review the highlighted fields before placing your order.";
+        }
+        form.querySelector(".is-invalid")?.focus();
+        return;
+      }
+
+      const order = Store.createOrder({
+        customer: { fullName, email, phone: phoneRaw, address, city, state, pinCode },
+        paymentMethod,
+        items
+      });
+
+      window.NovaMartHeader?.syncFromStorage?.();
+      window.NovaMartUI?.showToast(`Order ${order.orderId} confirmed!`);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", `checkout.html?confirmed=${encodeURIComponent(order.orderId)}`);
+      }
+      renderThankYouView(mount, order);
+    });
+
+    decoratePostHeroSection();
+  }
+
+  function initTrackOrderPage() {
+    const mount = document.getElementById("trackOrderPageMount");
+    if (!mount) return;
+
+    const MILESTONES = [
+      { key: "placed", label: "Order Placed", desc: "Order verified and received by NOVAMART." },
+      { key: "packed", label: "Packed", desc: "Quality-checked and sealed in protective packaging." },
+      { key: "shipped", label: "Shipped", desc: "Dispatched from regional fulfillment hub." },
+      { key: "out", label: "Out for Delivery", desc: "Courier partner is on the way to your address." },
+      { key: "delivered", label: "Delivered", desc: "Handed over safely at your doorstep." }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const recentOrders = Store.getOrders();
+    const sampleOrders = Store.getSampleOrders();
+    const initialOrderId = params.get("orderId") || (recentOrders[0] && recentOrders[0].orderId) || "";
+
+    const renderTracker = (queryId, notFound = false) => {
+      const order = queryId ? Store.findOrderById(queryId) : null;
+      const activeStep = order ? Math.min(MILESTONES.length - 1, Math.max(0, Number(order.statusStep) || 0)) : 0;
+
+      const recentChips = recentOrders
+        .slice(0, 3)
+        .map(
+          (o) =>
+            `<button type="button" class="track-chip${order && order.orderId === o.orderId ? " is-active" : ""}" data-track-id="${escapeHtml(o.orderId)}">${escapeHtml(o.orderId)} (Yours)</button>`
+        )
+        .join("");
+
+      const sampleChips = sampleOrders
+        .map(
+          (o) =>
+            `<button type="button" class="track-chip${order && order.orderId === o.orderId ? " is-active" : ""}" data-track-id="${escapeHtml(o.orderId)}">${escapeHtml(o.orderId)} (${escapeHtml(MILESTONES[o.statusStep]?.label || "Sample")})</button>`
+        )
+        .join("");
+
+      mount.innerHTML = `
+        <section class="commerce-page-section">
+          <div class="inner-container">
+            <div class="track-lookup-card">
+              <div class="track-lookup-card__head">
+                <h2>Enter Your Order ID</h2>
+                <p>Check live shipment progress, estimated delivery date, and itemized order details.</p>
+              </div>
+              <form class="track-lookup-form" id="trackLookupForm" novalidate>
+                <input
+                  type="text"
+                  id="trackOrderInput"
+                  class="track-lookup-input"
+                  value="${escapeHtml(queryId || "")}"
+                  placeholder="e.g., NVM-2026-7391"
+                  aria-label="Order ID"
+                  required
+                >
+                <button type="submit" class="track-lookup-btn">Track Order</button>
+              </form>
+              <div class="track-chips-row">
+                <span class="track-chips-label">Quick Lookup:</span>
+                ${recentChips}${sampleChips}
+              </div>
+              ${notFound
+          ? `<p class="form-feedback is-error" role="status">No order found for "<strong>${escapeHtml(queryId)}</strong>". Try one of the quick lookup IDs above.</p>`
+          : ""
+        }
+            </div>
+
+            ${order
+          ? `
+              <div class="track-result-card">
+                <div class="track-result-header">
+                  <div>
+                    <span class="track-result-eyebrow">${order.isSample ? "Sample Shipment" : "Your Order"}</span>
+                    <h2 class="track-result-id">${escapeHtml(order.orderId)}</h2>
+                    <p class="track-result-meta">
+                      Placed on ${new Date(order.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}
+                      &bull; Payment: ${escapeHtml(order.paymentMethod)}
+                    </p>
+                  </div>
+                  <div class="track-eta-box">
+                    <span class="track-eta-label">Estimated Delivery</span>
+                    <strong class="track-eta-date">${escapeHtml(order.estimatedDelivery)}</strong>
+                    <span class="track-status-pill">${escapeHtml(MILESTONES[activeStep].label)}</span>
+                  </div>
+                </div>
+
+                <ol class="track-timeline" aria-label="Order delivery milestones">
+                  ${MILESTONES.map((step, idx) => {
+            const stateClass =
+              idx < activeStep ? "is-done" : idx === activeStep ? "is-active" : "is-upcoming";
+            return `
+                      <li class="track-step ${stateClass}">
+                        <div class="track-step__marker" aria-hidden="true">
+                          ${idx <= activeStep
+                ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                : `<span>${idx + 1}</span>`
+              }
+                        </div>
+                        <div class="track-step__content">
+                          <h3 class="track-step__title">${escapeHtml(step.label)}</h3>
+                          <p class="track-step__desc">${escapeHtml(step.desc)}</p>
+                        </div>
+                      </li>`;
+          }).join("")}
+                </ol>
+
+                <div class="track-details-grid">
+                  <div class="thankyou-panel">
+                    <h3>Shipping Destination</h3>
+                    <p class="track-address-name">${escapeHtml(order.customer.fullName)}</p>
+                    <p class="track-address-lines">
+                      ${escapeHtml(order.customer.address)}<br>
+                      ${escapeHtml(order.customer.city)}, ${escapeHtml(order.customer.state)} &mdash; ${escapeHtml(order.customer.pinCode)}<br>
+                      Phone: ${escapeHtml(order.customer.phone)}
+                    </p>
+                  </div>
+
+                  <div class="thankyou-panel">
+                    <h3>Items in This Shipment</h3>
+                    <div class="thankyou-items">
+                      ${order.items
+            .map(
+              (item) => `
+                        <div class="thankyou-item">
+                          <img src="${item.image}" alt="${escapeHtml(item.title)}" class="thankyou-item__img">
+                          <div class="thankyou-item__info">
+                            <p class="thankyou-item__title">${escapeHtml(item.title)}</p>
+                            <span class="thankyou-item__meta">Qty: ${item.qty}${item.variant ? ` &bull; ${escapeHtml(item.variant)}` : ""}</span>
+                          </div>
+                          <span class="thankyou-item__price">&#8377;${Store.formatINR((Number(item.priceNum) || 0) * (Number(item.qty) || 1))}</span>
+                        </div>`
+            )
+            .join("")}
+                    </div>
+                    <div class="summary-line summary-line--total" style="margin-top:12px;">
+                      <span>Order Total</span>
+                      <span>&#8377;${Store.formatINR(order.pricing.total)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="track-footer-actions">
+                  <a href="products.html" class="thankyou-btn thankyou-btn--shop">Keep Shopping</a>
+                  <a href="contact.html" class="inner-hero__secondary-cta" style="color:var(--nm-navy);border-color:#c8d6ea;background:#f4f8fe;">Need Help?</a>
+                </div>
+              </div>`
+          : `
+              <div class="empty-state-box">
+                <h2>Ready to track your NOVAMART package</h2>
+                <p>Enter your Order ID above or pick a recent/sample order chip to view the live milestone timeline.</p>
+                <a href="products.html" class="inner-hero__cta">Keep Shopping</a>
+              </div>`
+        }
+          </div>
+        </section>
+      `;
+
+      document.getElementById("trackLookupForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("trackOrderInput").value.trim().toUpperCase();
+        if (!val) return;
+        const found = Store.findOrderById(val);
+        if (found && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", `track-order.html?orderId=${encodeURIComponent(found.orderId)}`);
+        }
+        renderTracker(val, !found);
+      });
+
+      mount.querySelectorAll(".track-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const id = chip.dataset.trackId;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", `track-order.html?orderId=${encodeURIComponent(id)}`);
+          }
+          renderTracker(id, false);
+        });
+      });
+
+      decoratePostHeroSection();
+    };
+
+    renderTracker(initialOrderId, Boolean(params.get("orderId") && !Store.findOrderById(initialOrderId)));
+  }
+
+  /* ==========================================================================
      Page Bootstrapper
      ========================================================================== */
 
@@ -1719,6 +2371,20 @@
     if (pageType === "wishlist") {
       renderInnerHero(INFO_HERO_MAP.wishlist);
       initWishlistPage();
+      decoratePostHeroSection();
+      return;
+    }
+
+    if (pageType === "checkout") {
+      renderInnerHero(INFO_HERO_MAP.checkout);
+      initCheckoutPage();
+      decoratePostHeroSection();
+      return;
+    }
+
+    if (pageType === "track-order") {
+      renderInnerHero(INFO_HERO_MAP["track-order"]);
+      initTrackOrderPage();
       decoratePostHeroSection();
       return;
     }

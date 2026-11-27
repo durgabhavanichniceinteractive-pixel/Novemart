@@ -35,7 +35,14 @@
     "#terms-conditions": "terms-conditions.html",
     "#cancellation-policy": "shipping-returns.html#cancellations",
     "#wishlist": "wishlist.html",
-    "#account": "about.html"
+    "#account": "about.html",
+    "#orders": "track-order.html",
+    "#track-order": "track-order.html",
+    "#checkout": "checkout.html",
+    "#saved": "wishlist.html",
+    "#profile": "about.html",
+    "#signin": "products.html",
+    "#register": "cart.html"
   };
 
   const CATEGORY_PAGES = {
@@ -1264,9 +1271,172 @@
     return list;
   }
 
+  function clearCart() {
+    saveCart([]);
+    return [];
+  }
+
+  const SAMPLE_ORDERS = [
+    {
+      orderId: "NVM-2026-7391",
+      isSample: true,
+      createdAt: "2026-11-25T10:15:00+05:30",
+      estimatedDelivery: "29 Nov 2026",
+      statusStep: 2,
+      customer: {
+        fullName: "Aarav Mehta",
+        email: "aarav.mehta@example.in",
+        phone: "+91 98201 44512",
+        address: "402, Sapphire Heights, Linking Road, Bandra West",
+        city: "Mumbai",
+        state: "Maharashtra",
+        pinCode: "400050"
+      },
+      paymentMethod: "UPI",
+      items: [
+        {
+          id: "feat-1",
+          title: "Wireless ANC Headphones",
+          categoryLabel: "Electronics",
+          priceNum: 4999,
+          image: "assets/images/products/headphones-anc.jpg",
+          variant: "Midnight Plum",
+          qty: 1
+        },
+        {
+          id: "feat-4",
+          title: "Urban Commuter Backpack",
+          categoryLabel: "Bags & Accessories",
+          priceNum: 2199,
+          image: "assets/images/products/backpack-urban.jpg",
+          variant: "Charcoal",
+          qty: 1
+        }
+      ],
+      pricing: {
+        subtotal: 7198,
+        shipping: 0,
+        discount: 360,
+        total: 6838
+      }
+    },
+    {
+      orderId: "NVM-2026-5104",
+      isSample: true,
+      createdAt: "2026-11-23T16:40:00+05:30",
+      estimatedDelivery: "27 Nov 2026 (Today)",
+      statusStep: 3,
+      customer: {
+        fullName: "Diya Sharma",
+        email: "diya.sharma@example.in",
+        phone: "+91 98114 77290",
+        address: "18B, Green Park Extension, Near Metro Gate 2",
+        city: "New Delhi",
+        state: "Delhi",
+        pinCode: "110016"
+      },
+      paymentMethod: "Credit / Debit Card",
+      items: [
+        {
+          id: "feat-2",
+          title: "Classic Chronograph Watch",
+          categoryLabel: "Men's Fashion",
+          priceNum: 3799,
+          image: "assets/images/products/watch-classic.jpg",
+          variant: "42mm Gold/Silver",
+          qty: 1
+        }
+      ],
+      pricing: {
+        subtotal: 3799,
+        shipping: 0,
+        discount: 0,
+        total: 3799
+      }
+    }
+  ];
+
+  function getOrders() {
+    return safeReadJson(ORDERS_KEY, []);
+  }
+
+  function getSampleOrders() {
+    return SAMPLE_ORDERS.slice();
+  }
+
+  function findOrderById(orderId) {
+    const normalized = String(orderId || "").trim().toUpperCase();
+    if (!normalized) return null;
+    const localMatch = getOrders().find((o) => String(o.orderId || "").toUpperCase() === normalized);
+    if (localMatch) return localMatch;
+    return SAMPLE_ORDERS.find((o) => String(o.orderId || "").toUpperCase() === normalized) || null;
+  }
+
+  function generateOrderId() {
+    const existing = new Set(getOrders().map((o) => o.orderId));
+    let candidate = "";
+    let attempts = 0;
+    do {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      candidate = `NVM-2026-${num}`;
+      attempts += 1;
+    } while (existing.has(candidate) && attempts < 25);
+    return candidate;
+  }
+
+  function calculateOrderPricing(items) {
+    const subtotal = items.reduce(
+      (sum, item) => sum + (Number(item.priceNum) || 0) * (Number(item.qty) || 1),
+      0
+    );
+    const shipping = subtotal >= 999 || subtotal === 0 ? 0 : 79;
+    const discount = subtotal >= 5000 ? Math.round(subtotal * 0.05) : 0;
+    const total = Math.max(0, subtotal + shipping - discount);
+    return { subtotal, shipping, discount, total };
+  }
+
+  function createOrder({ customer, paymentMethod, items }) {
+    const orderItems = Array.isArray(items) && items.length ? items.map((item) => ({ ...item })) : getCart();
+    const pricing = calculateOrderPricing(orderItems);
+    const now = new Date();
+    const estDate = new Date(now.getTime() + 4 * 24 * 60 * 60 * 1000);
+    const estimatedDelivery = estDate.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+
+    const order = {
+      orderId: generateOrderId(),
+      isSample: false,
+      createdAt: now.toISOString(),
+      estimatedDelivery,
+      statusStep: 0,
+      customer: {
+        fullName: String(customer?.fullName || "").trim(),
+        email: String(customer?.email || "").trim(),
+        phone: String(customer?.phone || "").trim(),
+        address: String(customer?.address || "").trim(),
+        city: String(customer?.city || "").trim(),
+        state: String(customer?.state || "").trim(),
+        pinCode: String(customer?.pinCode || "").trim()
+      },
+      paymentMethod: String(paymentMethod || "UPI"),
+      items: orderItems,
+      pricing
+    };
+
+    const orders = getOrders();
+    orders.unshift(order);
+    safeWriteJson(ORDERS_KEY, orders.slice(0, 20));
+    clearCart();
+    return order;
+  }
+
   window.NovaMartStore = {
     CART_KEY,
     WISHLIST_KEY,
+    ORDERS_KEY,
     ROUTE_MAP,
     CATEGORY_PAGES,
     PRODUCTS,
@@ -1278,9 +1448,15 @@
     addToCart,
     updateCartQty,
     removeFromCart,
+    clearCart,
     getWishlist,
     isWishlisted,
     toggleWishlist,
-    removeFromWishlist
+    removeFromWishlist,
+    getOrders,
+    getSampleOrders,
+    findOrderById,
+    calculateOrderPricing,
+    createOrder
   };
 })();

@@ -147,6 +147,7 @@
             </div>
             <ul class="popover-links">
               <li><a href="cart.html" class="popover-link" role="menuitem">Shopping Cart</a></li>
+              <li><a href="track-order.html" class="popover-link" role="menuitem">Track Order</a></li>
               <li><a href="faqs.html" class="popover-link" role="menuitem">Help &amp; FAQs</a></li>
               <li><a href="contact.html" class="popover-link" role="menuitem">Contact Support</a></li>
             </ul>
@@ -214,6 +215,7 @@
             </div>
             <div class="popover-cta-row">
               <a href="cart.html" class="popover-primary-btn">View Cart</a>
+              <a href="checkout.html" class="popover-secondary-btn">Checkout</a>
             </div>
           </div>
         </div>
@@ -258,6 +260,7 @@
     <div class="mobile-nav-footer">
       <a href="products.html" class="mobile-nav-utility-link" data-drawer-close>All Products</a>
       <a href="cart.html" class="mobile-nav-utility-link" data-drawer-close>Cart</a>
+      <a href="track-order.html" class="mobile-nav-utility-link" data-drawer-close>Track Order</a>
       <a href="wishlist.html" class="mobile-nav-utility-link" data-drawer-close>Wishlist</a>
     </div>
   </aside>`;
@@ -310,6 +313,7 @@
         <div class="footer-col">
           <h3 class="footer-heading">Customer Service</h3>
           <ul class="footer-links">
+            <li><a href="track-order.html" class="footer-link">Track Order</a></li>
             <li><a href="faqs.html" class="footer-link">Help Center</a></li>
             <li><a href="shipping-returns.html#shipping" class="footer-link">Shipping Information</a></li>
             <li><a href="shipping-returns.html#returns" class="footer-link">Returns &amp; Refunds</a></li>
